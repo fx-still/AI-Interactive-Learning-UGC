@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Life of a Linear Program — Interactive Textbook Demo</title>
+<meta name="theme-color" content="#FBF3E8">
+<link rel="stylesheet" href="../src/textbook.css">
+</head>
+<body>
+<div id="lp-demo">
+
+<nav class="lpd-nav" aria-label="Textbook navigation"><div class="lpd-nav-in">
+  <a class="lpd-brand" href="../#community">
+    <span class="lpd-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 18V5a1 1 0 0 1 1-1h3a5 5 0 0 1 5 5 5 5 0 0 1 5-5h3a1 1 0 0 1 1 1v13h-4a5 5 0 0 0-5 3 5 5 0 0 0-5-3z"/></svg></span>
+    LearnSpace<span class="lpd-brand-dot">.</span>
+  </a>
+  <a class="lpd-back" href="../#community">← Community</a>
+  <div class="lpd-chapters">
+  <a href="#m1" data-sec="m1">1 · Geometry</a>
+  <a href="#m2" data-sec="m2">2 · Simplex</a>
+  <a href="#m4" data-sec="m4">3 · Duality bound</a>
+  <a href="#m6" data-sec="m6">4 · Shadow prices</a>
+  </div>
+</div><div class="lpd-progress" id="lpd-progress"></div></nav>
+
+<header class="lpd-hero">
+  <div class="lpd-hero-banner">
+  <div class="lpd-kicker">Interactive textbook · ORIE 5380 Optimization Methods</div>
+  <h1>The Life of a Linear Program</h1>
+  <p class="lede">From corner points to shadow prices. Four connected explorations that rebuild the core ideas of linear optimization by letting you push, pivot and bargain with real models, using the examples of <em>Fundamentals of Linear Optimization</em> by Huseyin Topaloglu.</p>
+  </div>
+  <div class="lpd-path">
+    <a href="#m1"><b>Module 1 · Ch. 2</b><span>Why the best plan sits on a corner</span></a>
+    <a href="#m2"><b>Module 2 · Ch. 4</b><span>Simplex: walking along edges</span></a>
+    <a href="#m4"><b>Module 3 · Ch. 10</b><span>Hunting for an upper bound</span></a>
+    <a href="#m6"><b>Module 4 · Ch. 12</b><span>What is a resource worth?</span></a>
+  </div>
+  <p class="lpd-ui" style="font-size:13.5px;color:var(--muted)">Each module ends with a short self-check. Fractions such as <code>800/3</code> are accepted anywhere a number is asked.</p>
+</header>
+
+<!-- ============================ MODULE 1 ============================ -->
+<section class="lpd-section" id="m1">
+  <div class="lpd-kicker">Module 1 · Geometry of Linear Programming</div>
+  <h2>Why the best plan sits on a corner</h2>
+  <span class="lpd-src">Based on Ch. 2 §2.1–2.3, pp. 7–12</span>
+  <div class="lpd-grid">
+    <div>
+      <p>You run a small cloud. <b>CPU-intensive</b> customers each use 2 CPUs and 1 GB of memory and pay $3 per day. <b>Memory-intensive</b> customers each use 1 CPU and 2 GB and pay $4 per day. You own 1000 CPUs and 1200 GB, and an energy limit caps CPU-intensive customers at 400. With <span class="lpd-m"><i>x</i><sub>1</sub></span> and <span class="lpd-m"><i>x</i><sub>2</sub></span> customers of each type, the plan that maximizes daily revenue solves</p>
+      <table class="lpd-lp">
+        <tr><td class="k">max</td><td>3<i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub></td><td class="note">revenue</td></tr>
+        <tr><td class="k">s.t.</td><td>2<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> ≤ 1000</td><td class="note" style="color:var(--c1)">CPUs</td></tr>
+        <tr><td></td><td><i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> ≤ 1200</td><td class="note" style="color:var(--c2)">memory (GB)</td></tr>
+        <tr><td></td><td><i>x</i><sub>1</sub> ≤ 400</td><td class="note" style="color:var(--c3)">energy limit</td></tr>
+        <tr><td></td><td><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> ≥ 0.</td><td></td></tr>
+      </table>
+
+      <div class="lpd-step"><h4><span class="n">0</span>Try a plan</h4>
+        <p>Drag the black dot on the chart. Every point is a plan; the green region holds the plans that respect every constraint, called the <em>feasible region</em>.</p>
+        <div class="lpd-readout" id="m1-plan"></div>
+      </div>
+
+      <div class="lpd-step"><h4><span class="n">1</span>Can we earn a revenue of <i>K</i>?</h4>
+        <p>All plans that earn exactly <i>K</i> lie on the line 3<i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> = <i>K</i>. A revenue of <i>K</i> is achievable exactly when this line still touches the feasible region. Slide <i>K</i>, or drag the purple line itself.</p>
+        <div class="lpd-slider lpd-ui"><label for="m1-k"><i>K</i></label><input type="range" id="m1-k" min="0" max="4000" step="10" value="1500"><output id="m1-kv"></output></div>
+        <div class="lpd-readout" id="m1-kout"></div>
+        <div class="lpd-row"><button class="lpd-btn" id="m1-push">Push the line as far as it goes</button></div>
+      </div>
+
+      <div class="lpd-step"><h4><span class="n">2</span>Predict before you look</h4>
+        <div class="lpd-predict">Where does the line leave the region for the last time? <b>Click the corner</b> on the chart that you think earns the most.</div>
+        <div id="m1-guess" class="lpd-readout">No guess yet. <button class="lpd-btn sm" id="m1-show">Just show me</button></div>
+      </div>
+
+      <div class="lpd-step"><h4><span class="n">3</span>Rotate the objective</h4>
+        <p>Change the prices. Watch which corner wins, and look for the moment the objective line is parallel to an edge.</p>
+        <div class="lpd-slider lpd-ui"><label for="m1-c1">price of <i>x</i><sub>1</sub></label><input type="range" id="m1-c1" min="0" max="8" step="1" value="3"><output id="m1-c1v"></output></div>
+        <div class="lpd-slider lpd-ui"><label for="m1-c2">price of <i>x</i><sub>2</sub></label><input type="range" id="m1-c2" min="0" max="8" step="1" value="4"><output id="m1-c2v"></output></div>
+        <div class="lpd-row"><button class="lpd-btn sm" data-c="3,4">3x₁ + 4x₂ (book)</button><button class="lpd-btn sm" data-c="2,4">2x₁ + 4x₂ (§2.3)</button><button class="lpd-btn sm" data-c="6,1">6x₁ + x₂</button></div>
+        <div class="lpd-readout" id="m1-cout"></div>
+      </div>
+
+      <div class="lpd-step"><h4><span class="n">4</span>Is every constraint needed?</h4>
+        <label class="lpd-chk"><input type="checkbox" id="m1-c3" checked> include the energy limit <span class="lpd-m"><i>x</i><sub>1</sub> ≤ 400</span></label>
+        <div class="lpd-readout" id="m1-c3out"></div>
+      </div>
+
+      <div class="lpd-key"><b>Key idea</b>An optimal solution of a linear program can always be found at a corner point of the feasible region. There are infinitely many feasible plans but only finitely many corners, so an algorithm only has to search the corners cleverly. That algorithm is the simplex method in Module 2.</div>
+
+      <div id="m1-fill"></div>
+    </div>
+    <div class="lpd-sticky"><div class="lpd-card lpd-plot">
+      <svg id="m1-svg" aria-label="Feasible region chart"></svg>
+      <div class="lpd-legend"><span><i style="background:var(--c1)"></i>CPUs</span><span><i style="background:var(--c2)"></i>memory</span><span><i style="background:var(--c3)"></i>energy limit</span><span><i style="background:var(--obj)"></i>revenue line</span><span><i style="background:var(--ink);height:6px"></i>plans earning K</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============================ MODULE 2 ============================ -->
+<section class="lpd-section" id="m2">
+  <div class="lpd-kicker">Module 2 · Simplex Method</div>
+  <h2>Simplex: walking from corner to corner</h2>
+  <span class="lpd-src">Based on Ch. 4 §4.1–4.3, pp. 21–30</span>
+  <p>With more than two variables we cannot draw the region, so we need algebra that behaves like the picture. Add a <em>slack variable</em> to each constraint, <span class="lpd-m"><i>w</i><sub>1</sub> = 1000 − 2<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub></span> and so on, so every constraint becomes an equation and every variable must stay ≥ 0. The table below is that system of equations. The top row is the objective; each other row belongs to one <em>basic variable</em>. The <em>non-basic</em> variables are set to 0, and the right-hand side gives the values of the basic ones.</p>
+  <div class="lpd-grid">
+    <div>
+      <div class="lpd-card" id="m2-widget"></div>
+      <div class="lpd-key"><b>Read the picture into the table</b>A non-basic variable equal to 0 is a wall you are standing on: <span class="lpd-m"><i>w</i><sub>2</sub> = 0</span> means the memory constraint is tight. Two walls meet at a corner. Increasing one non-basic variable means leaving one wall and walking along the other. Each ratio in the ratio test is the distance to the next wall on that edge, and the smallest one is where you must stop.</div>
+      <div class="lpd-predict"><b>Challenge.</b> The book's rule picks the largest objective coefficient. After you reach the optimum, press <b>Reset</b> and enter <span class="lpd-m"><i>x</i><sub>1</sub></span> first instead. Does the method still find the same corner? How many pivots does it take? Picking the largest coefficient is only a heuristic (§4.2).</div>
+    </div>
+    <div class="lpd-sticky"><div class="lpd-card lpd-plot">
+      <svg id="m2-svg" aria-label="Simplex path chart"></svg>
+      <div class="lpd-legend"><span><i style="background:var(--ink)"></i>path of the simplex method</span><span><i style="background:#2f5bd3"></i>edge being explored</span><span><i style="background:#e0a020;height:8px;width:8px;border-radius:50%"></i>walls hit along the edge</span></div>
+    </div></div>
+  </div>
+
+  <h3>Training wheels off: three variables, no picture</h3>
+  <p>The same moves work when there is nothing to draw. Here is the three-variable example of §4.3. Use only the table: choose an entering variable, read the ratio test, pivot, and stop when no objective coefficient is positive.</p>
+  <table class="lpd-lp">
+    <tr><td class="k">max</td><td>5<i>x</i><sub>1</sub> + 3<i>x</i><sub>2</sub> − <i>x</i><sub>3</sub></td></tr>
+    <tr><td class="k">s.t.</td><td>4<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> ≤ 6,&nbsp;&nbsp; 3<i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> ≤ 9,&nbsp;&nbsp; 4<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> ≤ 3,&nbsp;&nbsp; <i>x</i> ≥ 0</td></tr>
+  </table>
+  <div class="lpd-card" id="m2b-widget"></div>
+  <div id="m2-fill"></div>
+</section>
+
+<!-- ============================ MODULE 3 (Ch10) ============================ -->
+<section class="lpd-section" id="m4">
+  <div class="lpd-kicker">Module 3 · Duality Theory and Weak Duality</div>
+  <h2>Hunting for an upper bound</h2>
+  <span class="lpd-src">Based on Ch. 10 §10.1–10.5, pp. 75–84</span>
+  <p>Suppose the simplex method has been running for two days on a huge model and you must stop it. You hold a feasible plan, but how far is it from optimal? You cannot know without the optimal value <i>z</i>*. You <em>can</em> know if you have an upper bound on <i>z</i>*. Here is a small model to practice on:</p>
+  <table class="lpd-lp">
+    <tr><td class="k">max</td><td>5<i>x</i><sub>1</sub> + 3<i>x</i><sub>2</sub> − <i>x</i><sub>3</sub></td></tr>
+    <tr><td class="k">s.t.</td><td>3<i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> ≤ 9</td><td class="note">multiply by <i>y</i><sub>1</sub> ≥ 0</td></tr>
+    <tr><td></td><td>4<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> ≤ 3</td><td class="note">multiply by <i>y</i><sub>2</sub> ≥ 0</td></tr>
+    <tr><td></td><td><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub> ≥ 0</td></tr>
+  </table>
+  <p><b>The trick.</b> Multiply the constraints by non-negative numbers and add them. If, for every variable, the combined coefficient is at least the objective coefficient, then, because every <span class="lpd-m"><i>x</i><sub>j</sub> ≥ 0</span>, the objective can never exceed the combined right-hand side.</p>
+  <div class="lpd-grid">
+    <div>
+      <div class="lpd-card lpd-ui">
+        <div class="lpd-slider"><label for="m4-y1"><i>y</i><sub>1</sub></label><input type="range" id="m4-y1" min="0" max="18" step="1" value="0"><output id="m4-y1v"></output></div>
+        <div class="lpd-slider"><label for="m4-y2"><i>y</i><sub>2</sub></label><input type="range" id="m4-y2" min="0" max="18" step="1" value="0"><output id="m4-y2v"></output></div>
+        <div class="lpd-row"><button class="lpd-btn sm" id="m4-book">Try the book's multipliers (1, 2)</button><button class="lpd-btn sm" id="m4-reset">Reset records</button></div>
+        <div id="m4-ineq" class="lpd-readout"></div>
+        <table class="lpd-t" id="m4-dom"></table>
+        <div id="m4-bound" class="lpd-banner info"></div>
+      </div>
+      <div class="lpd-step"><h4>Meanwhile, on the primal side</h4>
+        <p>Pick feasible plans to raise the lower end of the sandwich. The chips are the solutions visited by the simplex method on this model; you can also test your own.</p>
+        <div class="lpd-chips lpd-ui" id="m4-chips"></div>
+        <div class="lpd-row lpd-ui">
+          <label class="lpd-fillrow">x₁ <input class="lpd-in" id="m4-x1" value="1"></label>
+          <label class="lpd-fillrow">x₂ <input class="lpd-in" id="m4-x2" value="2"></label>
+          <label class="lpd-fillrow">x₃ <input class="lpd-in" id="m4-x3" value="0"></label>
+          <button class="lpd-btn sm" id="m4-test">Test this plan</button>
+        </div>
+        <div id="m4-pout" class="lpd-readout" style="display:none"></div>
+      </div>
+      <div class="lpd-dual" id="m4-dual">
+        <div class="lpd-key"><b>You have been solving a linear program</b>
+          Finding the smallest valid bound means: minimize <span class="lpd-m">9<i>y</i><sub>1</sub> + 3<i>y</i><sub>2</sub></span> subject to <span class="lpd-m">3<i>y</i><sub>1</sub> + 4<i>y</i><sub>2</sub> ≥ 5</span>, <span class="lpd-m">2<i>y</i><sub>1</sub> + <i>y</i><sub>2</sub> ≥ 3</span>, <span class="lpd-m"><i>y</i><sub>1</sub> − <i>y</i><sub>2</sub> ≥ −1</span>, <span class="lpd-m"><i>y</i> ≥ 0</span>. This is the <b>dual problem</b>; the original is the <b>primal</b>. Each primal constraint gives one dual variable, and each primal variable gives one dual constraint. That is why the chart on the right has one line per <span class="lpd-m"><i>x</i><sub>j</sub></span>.</div>
+      </div>
+      <div class="lpd-key"><b>Weak duality</b>Every feasible dual solution gives a value at least as large as every feasible primal solution. So if you ever find a primal plan and a dual multiplier vector with <em>equal</em> values, the sandwich collapses: both are optimal, and no further search is needed (§10.5).</div>
+      <div id="m4-fill"></div>
+    </div>
+    <div class="lpd-sticky">
+      <div class="lpd-card lpd-plot">
+        <svg id="m4-svg" aria-label="Dual feasible region"></svg>
+        <div class="lpd-legend"><span>Shaded: multipliers that give a valid bound. Drag the dot.</span><span><i style="background:var(--obj)"></i>points with the same bound 9y₁ + 3y₂</span></div>
+      </div>
+      <div class="lpd-card lpd-plot" style="margin-top:14px">
+        <div class="lpd-ui" style="font-size:13px;font-weight:600;margin-bottom:4px">The sandwich</div>
+        <svg id="m4-sand" aria-label="Bounds on the optimal value"></svg>
+        <div id="m4-gap" class="lpd-ui" style="font-size:13.5px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MODULE 4 (Ch12) ============================ -->
+<section class="lpd-section" id="m6">
+  <div class="lpd-kicker">Module 4 · Economic Interpretation of the Dual</div>
+  <h2>What is a gigabyte worth?</h2>
+  <span class="lpd-src">Based on Ch. 12 §12.1–12.3, pp. 94–101 (see also Ch. 9, p. 67)</span>
+  <p>A cloud provider signs yearly contracts with memory-intensive customers (<span class="lpd-m"><i>x</i><sub>1</sub></span>: 100 GB RAM, 200 GB disk, $2400) and storage-intensive customers (<span class="lpd-m"><i>x</i><sub>2</sub></span>: 40 GB RAM, 400 GB disk, $3200), with at most 140 storage contracts. A supplier offers extra disk at <b>$5 per GB per year</b>. Should you buy?</p>
+  <table class="lpd-lp">
+    <tr><td class="k">max</td><td>2400<i>x</i><sub>1</sub> + 3200<i>x</i><sub>2</sub></td><td class="note">dual variable</td></tr>
+    <tr><td class="k">s.t.</td><td>100<i>x</i><sub>1</sub> + 40<i>x</i><sub>2</sub> ≤ 10000</td><td class="note" style="color:var(--c1)">RAM · <i>y</i><sub>1</sub></td></tr>
+    <tr><td></td><td>200<i>x</i><sub>1</sub> + 400<i>x</i><sub>2</sub> ≤ <b id="m6-b-inline">60000</b></td><td class="note" style="color:var(--c2)">disk · <i>y</i><sub>2</sub></td></tr>
+    <tr><td></td><td><i>x</i><sub>2</sub> ≤ 140</td><td class="note" style="color:var(--c3)">contract cap · <i>y</i><sub>3</sub></td></tr>
+    <tr><td></td><td><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> ≥ 0</td></tr>
+  </table>
+  <div class="lpd-grid">
+    <div>
+      <div class="lpd-card lpd-ui">
+        <div class="lpd-slider"><label for="m6-b">disk (GB)</label><input type="range" id="m6-b" min="0" max="90000" step="400" value="60000"><output id="m6-bv"></output></div>
+        <div class="lpd-row"><span style="font-size:12.5px;color:var(--muted)">Jump to:</span>
+          <button class="lpd-btn sm" data-b="60000">60,000 (book)</button>
+          <button class="lpd-btn sm" data-b="20000">20,000</button>
+          <button class="lpd-btn sm" data-b="64800">64,800</button>
+          <button class="lpd-btn sm" data-b="80000">80,000</button></div>
+        <div id="m6-sol" class="lpd-readout"></div>
+      </div>
+      <h3>Solve once, read every price</h3>
+      <p>The book's argument (§12.2): replace the disk capacity 60000 by 60000 + <i>ε</i> and replay the very same row operations of the simplex method. The final table changes only in its right-hand side, and <i>ε</i> carries exactly the coefficients of the slack <span class="lpd-m"><i>w</i><sub>2</sub></span>. As long as every right-hand side stays non-negative, the same basis stays optimal, and the optimal revenue grows by <span class="lpd-m"><i>y</i><sub>2</sub>* <i>ε</i> = 7<i>ε</i></span>.</p>
+      <div class="lpd-card lpd-ui" id="m6-tab"></div>
+      <h3>Prices of all resources</h3>
+      <div class="lpd-card lpd-ui" id="m6-prices"></div>
+      <div class="lpd-step"><h4>The supplier's offer</h4>
+        <div class="lpd-slider lpd-ui"><label for="m6-p">price $/GB</label><input type="range" id="m6-p" min="0" max="15" step="0.5" value="5"><output id="m6-pv"></output></div>
+        <div id="m6-offer" class="lpd-banner"></div>
+      </div>
+      <div class="lpd-key"><b>Key idea</b>The optimal dual variable <span class="lpd-m"><i>y</i><sub>i</sub>*</span> is the slope of the optimal value as a function of the <i>i</i>-th resource: the most you should pay for one more unit. A resource with slack (here the contract cap) is worth nothing at the margin. At a degenerate optimum the slope has a kink, so the left and right prices differ. This is the exception of §12.3.</div>
+      <p class="lpd-ui" style="font-size:13px;color:var(--muted)">Solvers report these prices directly. Gurobi's output for the book's model (Ch. 9, p. 67):</p>
+<pre class="lpd-code">gurobi&gt; myModel.printAttr("pi")
+    Constraint           pi
+-------------------------
+      ramConst           10
+      stoConst            7</pre>
+      <div id="m6-fill"></div>
+    </div>
+    <div class="lpd-sticky">
+      <div class="lpd-card lpd-plot">
+        <svg id="m6-svg" aria-label="Cloud contracts feasible region"></svg>
+        <div class="lpd-legend"><span><i style="background:var(--c1)"></i>RAM</span><span><i style="background:var(--c2)"></i>disk (moves)</span><span><i style="background:var(--c3)"></i>cap</span><span><i style="background:#aab"></i>book's disk line (60,000)</span></div>
+      </div>
+      <div class="lpd-card lpd-plot" style="margin-top:14px">
+        <div class="lpd-ui" style="font-size:13px;font-weight:600;margin-bottom:4px">Optimal revenue as a function of disk capacity</div>
+        <svg id="m6-curve" aria-label="Value of disk capacity"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="lpd-foot">
+  <p><b>Source.</b> Examples, data and section structure follow Huseyin Topaloglu, <em>Fundamentals of Linear Optimization: A Hopefully Uplifting Treatment</em> (Cornell Tech, 2016–2021), the textbook of ORIE 5380. Explanations on this page are written anew for interactive use; page numbers refer to the printed book.</p>
+  <p><b>About this demo.</b> A prototype of the expected output of an AI generation engine that turns a static textbook into an interactive one. Every number on the page is computed live by an exact-fraction simplex implementation in the browser. Append <code>?selftest=1</code> to the URL to verify the computations against the values in the book, or <code>?module=m2</code> to jump to a module.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ===================== CORE ===================== */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const MINUS='−';
+const COL={c1:'#2f6fdc',c2:'#d9483b',c3:'#c98a12',feas:'#3a9d5d',feasFill:'rgba(58,157,93,.17)',obj:'#7b3fc9',
+  ink:'#1c2230',muted:'#8a93a5',grid:'#eef0f3',axis:'#9aa2b1',accent:'#2f5bd3',good:'#1f8a4c',bad:'#c23b31',warn:'#e0a020'};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+const uni=name=>name.replace(/\d/g,d=>SUB[d]);
+
+/* ---- exact fractions ---- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+class Frac{
+  constructor(n,d){ if(d===undefined)d=1; if(d===0) throw new Error('division by zero'); if(d<0){n=-n;d=-d;} const g=gcd(n,d); this.n=n/g; this.d=d/g; }
+  static of(x){ if(x instanceof Frac) return x; if(Number.isInteger(x)) return new Frac(x,1);
+    let d=1; while(Math.abs(x*d-Math.round(x*d))>1e-9 && d<1e9) d*=10; return new Frac(Math.round(x*d),d); }
+  add(o){o=Frac.of(o);return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}
+  sub(o){o=Frac.of(o);return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+  mul(o){o=Frac.of(o);return new Frac(this.n*o.n,this.d*o.d);}
+  div(o){o=Frac.of(o);return new Frac(this.n*o.d,this.d*o.n);}
+  neg(){return new Frac(-this.n,this.d);}
+  sign(){return Math.sign(this.n);}
+  isZero(){return this.n===0;}
+  cmp(o){o=Frac.of(o);return Math.sign(this.n*o.d-o.n*this.d);}
+  eq(o){return this.cmp(o)===0;}
+  val(){return this.n/this.d;}
+  toString(){return this.d===1?String(this.n):this.n+'/'+this.d;}
+}
+const F=(n,d)=>new Frac(n,d);
+function fmtInt(n){return (n<0?MINUS:'')+Math.abs(n).toLocaleString('en-US');}
+function fh(f){ f=Frac.of(f); if(f.d===1) return fmtInt(f.n);
+  return (f.n<0?MINUS:'')+'<span class="lpd-fr"><span>'+Math.abs(f.n).toLocaleString('en-US')+'</span><span>'+f.d.toLocaleString('en-US')+'</span></span>'; }
+function ft(f){ f=Frac.of(f); return f.d===1? fmtInt(f.n) : (f.n<0?MINUS:'')+Math.abs(f.n)+'/'+f.d; }
+function fnum(v,dp){ dp=dp===undefined?2:dp; const r=Math.round(v*Math.pow(10,dp))/Math.pow(10,dp); return (r<0?MINUS:'')+Math.abs(r).toLocaleString('en-US',{maximumFractionDigits:dp}); }
+function V(name){ const m=String(name).match(/^([a-zA-Z]+)(\d*)$/); if(!m) return name; return '<i>'+m[1]+'</i>'+(m[2]?'<sub>'+m[2]+'</sub>':''); }
+function M(html){return '<span class="lpd-m">'+html+'</span>';}
+function lin(coefs,names){ let s='';
+  coefs.forEach((c,j)=>{ c=Frac.of(c); if(c.isZero()) return; const neg=c.sign()<0, a=neg?c.neg():c;
+    const co=(a.n===1&&a.d===1)?'':fh(a);
+    s+= s===''? (neg?MINUS:'')+co+V(names[j]) : ' '+(neg?MINUS:'+')+' '+co+V(names[j]); });
+  return s||'0'; }
+
+/* ---- dictionary-form simplex tableau (maximization, b >= 0) ---- */
+class Tableau{
+  constructor(c,A,b){
+    this.n=c.length; this.m=A.length; const N=this.n+this.m;
+    this.names=c.map((_,j)=>'x'+(j+1)).concat(A.map((_,i)=>'w'+(i+1)));
+    this.rows=A.map((r,i)=>{const row=[]; for(let j=0;j<N;j++) row.push(Frac.of(j<this.n?r[j]:(j-this.n===i?1:0))); return row;});
+    this.rhs=b.map(v=>Frac.of(v));
+    this.obj=[]; for(let j=0;j<N;j++) this.obj.push(Frac.of(j<this.n?c[j]:0));
+    this.alpha=F(0); this.basis=A.map((_,i)=>this.n+i);
+  }
+  get N(){return this.n+this.m;}
+  clone(){const t=Object.create(Tableau.prototype); t.n=this.n;t.m=this.m;t.names=this.names;t.rows=this.rows.map(r=>r.slice());t.rhs=this.rhs.slice();t.obj=this.obj.slice();t.alpha=this.alpha;t.basis=this.basis.slice();return t;}
+  candidates(){const out=[];this.obj.forEach((v,j)=>{if(v.sign()>0)out.push(j);});return out;}
+  isOptimal(){return this.candidates().length===0;}
+  ratios(j){return this.rows.map((r,i)=>({i,a:r[j],bound:r[j].sign()>0?this.rhs[i].div(r[j]):null}));}
+  leaving(j){let best=-1;this.ratios(j).forEach(r=>{if(r.bound===null)return;
+    if(best<0){best=r.i;return;} const c=r.bound.cmp(this.rhs[best].div(this.rows[best][j]));
+    if(c<0||(c===0&&this.basis[r.i]<this.basis[best]))best=r.i;});return best;}
+  dantzig(){let j=-1;this.obj.forEach((v,k)=>{if(v.sign()>0&&(j<0||v.cmp(this.obj[j])>0))j=k;});return j;}
+  pivot(j,r){const p=this.rows[r][j];const nr=this.rows[r].map(v=>v.div(p));const nb=this.rhs[r].div(p);
+    for(let i=0;i<this.m;i++){if(i===r)continue;const k=this.rows[i][j];if(k.isZero())continue;
+      this.rows[i]=this.rows[i].map((v,jj)=>v.sub(k.mul(nr[jj])));this.rhs[i]=this.rhs[i].sub(k.mul(nb));}
+    const k=this.obj[j];if(!k.isZero()){this.obj=this.obj.map((v,jj)=>v.sub(k.mul(nr[jj])));this.alpha=this.alpha.add(k.mul(nb));}
+    this.rows[r]=nr;this.rhs[r]=nb;this.basis[r]=j;}
+  value(j){const i=this.basis.indexOf(j);return i>=0?this.rhs[i]:F(0);}
+  dual(){const y=[];for(let i=0;i<this.m;i++)y.push(this.obj[this.n+i].neg());return y;}
+  solve(){ /* Bland's rule: always terminates, even when degenerate */
+    for(let it=0;it<200;it++){let j=-1;for(let k=0;k<this.N;k++)if(this.obj[k].sign()>0){j=k;break;}
+      if(j<0)return 'optimal';const r=this.leaving(j);if(r<0)return 'unbounded';this.pivot(j,r);} return 'limit';}
+}
+
+/* ---- 2-D geometry ---- */
+function clipPoly(poly,a,b){const out=[],eps=1e-9*(1+Math.abs(b));
+  for(let k=0;k<poly.length;k++){const P=poly[k],Q=poly[(k+1)%poly.length];
+    const fp=a[0]*P[0]+a[1]*P[1]-b,fq=a[0]*Q[0]+a[1]*Q[1]-b;const inP=fp<=eps,inQ=fq<=eps;
+    if(inP)out.push(P); if(inP!==inQ){const t=fp/(fp-fq);out.push([P[0]+t*(Q[0]-P[0]),P[1]+t*(Q[1]-P[1])]);}}
+  return out;}
+function region(cons,box){let p=box.slice();for(const c of cons){p=clipPoly(p,c.a,c.b);if(!p.length)break;}return p;}
+function lineInPoly(poly,a,K){const pts=[],eps=1e-9*(1+Math.abs(K)),n=poly.length;if(n<2)return null;
+  for(let i=0;i<n;i++){const P=poly[i],Q=poly[(i+1)%n];const fp=a[0]*P[0]+a[1]*P[1]-K,fq=a[0]*Q[0]+a[1]*Q[1]-K;
+    if(Math.abs(fp)<=eps)pts.push(P);
+    if((fp<-eps&&fq>eps)||(fp>eps&&fq<-eps)){const t=fp/(fp-fq);pts.push([P[0]+t*(Q[0]-P[0]),P[1]+t*(Q[1]-P[1])]);}}
+  if(!pts.length)return null;const d=[-a[1],a[0]];let lo=pts[0],hi=pts[0],l=Infinity,u=-Infinity;
+  for(const p of pts){const s=p[0]*d[0]+p[1]*d[1];if(s<l){l=s;lo=p;}if(s>u){u=s;hi=p;}}return [lo,hi];}
+/* exact corner points of {a·x <= b} ∩ {x >= 0} */
+function vertices2D(cons){
+  const all=cons.map(c=>({a:c.a.map(v=>Frac.of(v)),b:Frac.of(c.b)})).concat([{a:[F(-1),F(0)],b:F(0)},{a:[F(0),F(-1)],b:F(0)}]);
+  const out=[],seen=new Set();
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const A=all[i],B=all[j];
+    const det=A.a[0].mul(B.a[1]).sub(A.a[1].mul(B.a[0]));if(det.isZero())continue;
+    const x=A.b.mul(B.a[1]).sub(A.a[1].mul(B.b)).div(det);const y=A.a[0].mul(B.b).sub(A.b.mul(B.a[0])).div(det);
+    if(all.every(C=>C.a[0].mul(x).add(C.a[1].mul(y)).cmp(C.b)<=0)){const key=x+','+y;if(!seen.has(key)){seen.add(key);out.push({x,y});}}}
+  if(!out.length)return out;
+  const cx=out.reduce((s,p)=>s+p.x.val(),0)/out.length,cy=out.reduce((s,p)=>s+p.y.val(),0)/out.length;
+  out.sort((p,q)=>Math.atan2(p.y.val()-cy,p.x.val()-cx)-Math.atan2(q.y.val()-cy,q.x.val()-cx));
+  const o=out.findIndex(p=>p.x.isZero()&&p.y.isZero());if(o>0)return out.slice(o).concat(out.slice(0,o));
+  return out;}
+function bestCorners(verts,c){let best=null,idx=[];
+  verts.forEach((v,i)=>{const z=Frac.of(c[0]).mul(v.x).add(Frac.of(c[1]).mul(v.y));
+    if(best===null||z.cmp(best)>0){best=z;idx=[i];}else if(z.eq(best))idx.push(i);});return {z:best,idx};}
+
+/* ---- SVG plotting ---- */
+const SVGNS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function h(tag,attrs,html){const e=document.createElement(tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(html!==undefined)e.innerHTML=html;return e;}
+function niceStep(range,target){const raw=range/(target||6);const p=Math.pow(10,Math.floor(Math.log10(raw)));const m=raw/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
+function tickFmt(v){if(Math.abs(v)>=10000)return fnum(v/1000,1)+'k';return fnum(v,2);}
+class Plot{
+  constructor(svg,o){Object.assign(this,{x0:o.x0,x1:o.x1,y0:o.y0,y1:o.y1,W:o.W||520,H:o.H||430});
+    this.pad=Object.assign({l:50,r:18,t:16,b:42},o.pad||{});this.svg=svg;svg.setAttribute('viewBox','0 0 '+this.W+' '+this.H);svg.innerHTML='';
+    this.L={};for(const n of ['grid','fill','lines','marks','labels','top'])this.L[n]=el('g',{},svg);this.axes(o);}
+  sx(x){return this.pad.l+(x-this.x0)/(this.x1-this.x0)*(this.W-this.pad.l-this.pad.r);}
+  sy(y){return this.H-this.pad.b-(y-this.y0)/(this.y1-this.y0)*(this.H-this.pad.t-this.pad.b);}
+  ix(px){return this.x0+(px-this.pad.l)/(this.W-this.pad.l-this.pad.r)*(this.x1-this.x0);}
+  iy(py){return this.y0+(this.H-this.pad.b-py)/(this.H-this.pad.t-this.pad.b)*(this.y1-this.y0);}
+  box(){return [[this.x0,this.y0],[this.x1,this.y0],[this.x1,this.y1],[this.x0,this.y1]];}
+  axes(o){const g=this.L.grid,sxs=o.xstep||niceStep(this.x1-this.x0),sys=o.ystep||niceStep(this.y1-this.y0);
+    for(let x=Math.ceil(this.x0/sxs-1e-9)*sxs;x<=this.x1+1e-9;x+=sxs){el('line',{x1:this.sx(x),x2:this.sx(x),y1:this.sy(this.y0),y2:this.sy(this.y1),stroke:COL.grid},g);
+      el('text',{x:this.sx(x),y:this.sy(this.y0)+16,'text-anchor':'middle',class:'lpd-tick'},g).textContent=tickFmt(x);}
+    for(let y=Math.ceil(this.y0/sys-1e-9)*sys;y<=this.y1+1e-9;y+=sys){el('line',{x1:this.sx(this.x0),x2:this.sx(this.x1),y1:this.sy(y),y2:this.sy(y),stroke:COL.grid},g);
+      el('text',{x:this.sx(this.x0)-6,y:this.sy(y)+4,'text-anchor':'end',class:'lpd-tick'},g).textContent=tickFmt(y);}
+    el('line',{x1:this.sx(this.x0),x2:this.sx(this.x1),y1:this.sy(this.y0),y2:this.sy(this.y0),stroke:COL.axis,'stroke-width':1.2},g);
+    el('line',{x1:this.sx(this.x0),x2:this.sx(this.x0),y1:this.sy(this.y0),y2:this.sy(this.y1),stroke:COL.axis,'stroke-width':1.2},g);
+    if(o.xlabel)el('text',{x:this.sx(this.x1),y:this.H-6,'text-anchor':'end',class:'lpd-axlab'},g).textContent=o.xlabel;
+    if(o.ylabel)el('text',{x:this.sx(this.x0)+6,y:this.pad.t+10,'text-anchor':'start',class:'lpd-axlab'},g).textContent=o.ylabel;}
+  clear(){for(const n of arguments)this.L[n].innerHTML='';}
+  P(p){return [this.sx(p[0]),this.sy(p[1])];}
+  polygon(pts,attrs,layer){if(pts.length<3)return null;return el('polygon',Object.assign({points:pts.map(p=>this.P(p).join(',')).join(' ')},attrs),this.L[layer||'fill']);}
+  polyline(pts,attrs,layer){return el('polyline',Object.assign({points:pts.map(p=>this.P(p).join(',')).join(' '),fill:'none'},attrs),this.L[layer||'lines']);}
+  seg(p,q,attrs,layer){const a=this.P(p),b=this.P(q);return el('line',Object.assign({x1:a[0],y1:a[1],x2:b[0],y2:b[1]},attrs),this.L[layer||'lines']);}
+  line(a,b,attrs,layer){const s=lineInPoly(this.box(),a,b);return s?this.seg(s[0],s[1],attrs,layer):null;}
+  dot(p,r,attrs,layer){const a=this.P(p);return el('circle',Object.assign({cx:a[0],cy:a[1],r},attrs),this.L[layer||'marks']);}
+  text(p,str,attrs,layer,dx,dy){const a=this.P(p);const t=el('text',Object.assign({x:a[0]+(dx||0),y:a[1]+(dy||0)},attrs),this.L[layer||'labels']);t.textContent=str;return t;}
+  toData(evt){const pt=this.svg.createSVGPoint();pt.x=evt.clientX;pt.y=evt.clientY;const q=pt.matrixTransform(this.svg.getScreenCTM().inverse());return [this.ix(q.x),this.iy(q.y)];}
+  drag(elm,onMove,onEnd){elm.style.cursor='grab';
+    elm.addEventListener('pointerdown',e=>{e.preventDefault();elm.setPointerCapture(e.pointerId);elm.style.cursor='grabbing';
+      const mv=ev=>onMove(this.toData(ev));
+      const up=()=>{elm.style.cursor='grab';elm.removeEventListener('pointermove',mv);elm.removeEventListener('pointerup',up);elm.removeEventListener('pointercancel',up);if(onEnd)onEnd();};
+      elm.addEventListener('pointermove',mv);elm.addEventListener('pointerup',up);elm.addEventListener('pointercancel',up);mv(e);});}
+}
+function setPt(plot,elm,p){const a=plot.P(p);elm.setAttribute('cx',a[0]);elm.setAttribute('cy',a[1]);}
+function setSeg(plot,elm,s){if(!s){elm.setAttribute('visibility','hidden');return;}elm.setAttribute('visibility','visible');
+  const a=plot.P(s[0]),b=plot.P(s[1]);elm.setAttribute('x1',a[0]);elm.setAttribute('y1',a[1]);elm.setAttribute('x2',b[0]);elm.setAttribute('y2',b[1]);}
+function animate(from,to,ms,step,done){const t0=performance.now();function f(t){const u=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-u,3);step(from+(to-from)*e);if(u<1)requestAnimationFrame(f);else if(done)done();}requestAnimationFrame(f);}
+
+/* ---- self-check fill-ins ---- */
+function parseNum(s){s=String(s).trim().replace(/−/g,'-').replace(/[,\s$]/g,'');if(s==='')return NaN;
+  const m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(m)return Number(m[1])/Number(m[2]);const v=Number(s);return isFinite(v)?v:NaN;}
+function fillIn(host,title,items,okMsg){const box=h('div',{class:'lpd-fill lpd-ui'});box.appendChild(h('div',{class:'t'},'✎ Check yourself · '+title));
+  const wrap=h('div');items.forEach(it=>{const lab=h('label',{class:'lpd-fillrow'},'<span>'+it.label+'</span>');
+    const inp=h('input',{type:'text',class:'lpd-in',placeholder:it.ph||'?','aria-label':it.aria||'answer'});lab.appendChild(inp);it.inp=inp;wrap.appendChild(lab);});
+  box.appendChild(wrap);const row=h('div',{class:'lpd-row'});const btn=h('button',{class:'lpd-btn'},'Check');const fb=h('span',{class:'lpd-fb'});
+  row.appendChild(btn);row.appendChild(fb);box.appendChild(row);
+  const check=()=>{let all=true;items.forEach(it=>{const v=parseNum(it.inp.value);const tol=it.tol!==undefined?it.tol:Math.max(0.01,Math.abs(it.answer)*1e-4);
+    const good=isFinite(v)&&Math.abs(v-it.answer)<=tol;it.inp.classList.toggle('ok',good);it.inp.classList.toggle('no',!good);if(!good)all=false;});
+    fb.className='lpd-fb '+(all?'ok':'no');fb.innerHTML=all?'✓ Correct. '+(okMsg||''):'Not yet. Fractions like 800/3 are fine.';};
+  btn.addEventListener('click',check);items.forEach(it=>it.inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();}));host.appendChild(box);}
+
+/* ===================== MODULE 1 · Ch. 2 ===================== */
+const EXA={c:[3,4],cons:[
+  {a:[2,1],b:1000,color:COL.c1,name:'CPUs',txt:'2x₁ + x₂ = 1000',lab:[25,975,'start']},
+  {a:[1,2],b:1200,color:COL.c2,name:'memory',txt:'x₁ + 2x₂ = 1200',lab:[1225,40,'end']},
+  {a:[1,0],b:400,color:COL.c3,name:'energy limit',txt:'x₁ = 400',lab:[410,1020,'start']}]};
+function initM1(){
+  const plot=new Plot($('#m1-svg'),{x0:0,x1:1250,y0:0,y1:1050,xlabel:'x₁ (CPU-intensive)',ylabel:'x₂ (memory-intensive)'});
+  const S={c:[3,4],K:1500,useC3:true,plan:[250,300],guess:null,revealed:false};
+  const kIn=$('#m1-k'),c1In=$('#m1-c1'),c2In=$('#m1-c2');
+  const isoVis=el('line',{stroke:COL.obj,'stroke-width':2,'stroke-dasharray':'7 5'},plot.L.top);
+  const isoGrab=el('line',{stroke:'transparent','stroke-width':20},plot.L.top);
+  const vertG=el('g',{},plot.L.top);
+  const planDot=el('circle',{r:8,fill:COL.ink,stroke:'#fff','stroke-width':2.5},plot.L.top);
+  plot.drag(planDot,p=>{S.plan=[clamp(Math.round(p[0]/10)*10,0,1250),clamp(Math.round(p[1]/10)*10,0,1050)];render();});
+  plot.drag(isoGrab,p=>{S.K=clamp(Math.round((S.c[0]*p[0]+S.c[1]*p[1])/10)*10,0,+kIn.max);kIn.value=S.K;render();});
+  const LETTERS='ABCDEFG';
+  function cons(){return S.useC3?EXA.cons:EXA.cons.slice(0,2);}
+  function render(){
+    const cs=cons(),poly=region(cs,plot.box());
+    const verts=vertices2D(cs),best=bestCorners(verts,S.c),zmax=best.z.val();
+    kIn.max=Math.max(1000,Math.ceil(zmax*1.45/100)*100);
+    if(S.K>+kIn.max)S.K=+kIn.max;
+    plot.clear('fill','lines','marks','labels');vertG.innerHTML='';
+    plot.polygon(poly,{fill:COL.feasFill,stroke:COL.feas,'stroke-width':1.5});
+    cs.forEach(c=>{plot.line(c.a,c.b,{stroke:c.color,'stroke-width':2});plot.text([c.lab[0],c.lab[1]],c.txt,{class:'lpd-lab',fill:c.color,'text-anchor':c.lab[2]});});
+    if(!S.useC3)plot.line([1,0],400,{stroke:COL.c3,'stroke-width':1.2,'stroke-dasharray':'3 4',opacity:.6});
+    /* iso-revenue line and its contact with the region */
+    const iso=(S.c[0]||S.c[1])?lineInPoly(plot.box(),S.c,S.K):null;setSeg(plot,isoVis,iso);setSeg(plot,isoGrab,iso);
+    const touch=(S.c[0]||S.c[1])?lineInPoly(poly,S.c,S.K):null;
+    if(touch)plot.seg(touch[0],touch[1],{stroke:COL.ink,'stroke-width':7,'stroke-linecap':'round'},'marks');
+    if(iso){const e=iso[1][0]>iso[0][0]?iso[1]:iso[0],far=e[0]>950;plot.text(e,ft(S.c[0])+'x₁ + '+ft(S.c[1])+'x₂ = '+fnum(S.K,0),{class:'lpd-lab',fill:COL.obj,'text-anchor':far?'end':'start'},'labels',far?-6:6,far?-26:-8);}
+    /* corners */
+    verts.forEach((v,i)=>{const p=[v.x.val(),v.y.val()],isBest=S.revealed&&best.idx.includes(i),isGuess=S.guess===i;
+      const a=plot.P(p);
+      const c=el('circle',{cx:a[0],cy:a[1],r:isBest?9:7,fill:isBest?'#f5c542':'#fff',stroke:isGuess?COL.accent:COL.ink,'stroke-width':isGuess?3.5:2,style:'cursor:pointer'},vertG);
+      c.addEventListener('click',()=>{if(S.guess===null){S.guess=i;S.revealed=true;render();}});
+      const t=el('text',{x:a[0]+(p[0]>1000?-12:9),y:a[1]-9,class:'lpd-vlab','text-anchor':p[0]>1000?'end':'start'},vertG);t.textContent=LETTERS[i];});
+    if(S.revealed&&best.idx.length===2){const A=verts[best.idx[0]],B=verts[best.idx[1]];
+      plot.seg([A.x.val(),A.y.val()],[B.x.val(),B.y.val()],{stroke:'#f5c542','stroke-width':9,'stroke-linecap':'round',opacity:.85},'fill');}
+    setPt(plot,planDot,S.plan);
+    /* step 0 readout */
+    const [x1,x2]=S.plan,rows=cs.map(c=>{const used=c.a[0]*x1+c.a[1]*x2,ok=used<=c.b;
+      return '<span class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+' '+c.name+': '+fnum(used,0)+' ≤ '+fnum(c.b,0)+'</span>';});
+    const feas=cs.every(c=>c.a[0]*x1+c.a[1]*x2<=c.b);
+    $('#m1-plan').innerHTML='Plan '+M('<i>x</i><sub>1</sub> = '+x1+', <i>x</i><sub>2</sub> = '+x2)+' earns <span class="big">$'+fnum(S.c[0]*x1+S.c[1]*x2,0)+'</span> per day<br>'+rows.join(' &nbsp; ')+
+      '<br><b class="'+(feas?'ok':'no')+'">'+(feas?'Feasible plan.':'Infeasible: it breaks a constraint.')+'</b>';
+    /* step 1 readout */
+    $('#m1-kv').textContent=fnum(S.K,0);
+    const atMax=Math.abs(S.K-zmax)<1e-6;
+    let kt;
+    if(!(S.c[0]||S.c[1]))kt='Pick a non-zero price in step 3.';
+    else if(touch){const len=Math.hypot(touch[1][0]-touch[0][0],touch[1][1]-touch[0][1]);
+      kt=atMax?'<b class="ok">The line touches the region only at its boundary.</b> No larger revenue is possible: '+M('<i>z</i>* = '+fh(best.z))+'.'
+        :(len<1e-6?'<b>Just touching at a single point.</b>':'<b class="ok">Yes.</b> Every plan on the thick black segment earns $'+fnum(S.K,0)+'. So the optimal revenue is at least '+fnum(S.K,0)+'.');}
+    else kt='<b class="no">No.</b> The line has left the feasible region: no feasible plan earns $'+fnum(S.K,0)+'. So the optimum is below '+fnum(S.K,0)+'.';
+    $('#m1-kout').innerHTML=kt;
+    /* step 2 */
+    const g=$('#m1-guess');
+    if(S.revealed){let html='';
+      if(S.guess!==null){const right=best.idx.includes(S.guess);html+='<b class="'+(right?'ok':'no')+'">'+(right?'Your guess '+LETTERS[S.guess]+' is optimal.':'Corner '+LETTERS[S.guess]+' is not optimal. Compare the revenues below.')+'</b>';}
+      html+='<table class="lpd-t" style="margin-top:6px"><thead><tr><th>corner</th><th>x₁</th><th>x₂</th><th>revenue '+ft(S.c[0])+'x₁ + '+ft(S.c[1])+'x₂</th></tr></thead><tbody>';
+      verts.forEach((v,i)=>{const z=Frac.of(S.c[0]).mul(v.x).add(Frac.of(S.c[1]).mul(v.y));
+        html+='<tr class="'+(best.idx.includes(i)?'win':'')+'"><td>'+LETTERS[i]+'</td><td>'+fh(v.x)+'</td><td>'+fh(v.y)+'</td><td>'+fh(z)+'</td></tr>';});
+      html+='</tbody></table>';g.innerHTML=html+'<div class="lpd-row"><button class="lpd-btn sm" id="m1-again">Guess again</button></div>';
+      $('#m1-again').onclick=()=>{S.guess=null;S.revealed=false;render();};}
+    else{g.innerHTML='No guess yet. <button class="lpd-btn sm" id="m1-show">Just show me</button>';$('#m1-show').onclick=()=>{S.revealed=true;render();};}
+    /* step 3 */
+    $('#m1-c1v').textContent=S.c[0];$('#m1-c2v').textContent=S.c[1];
+    let ct;
+    if(!(S.c[0]||S.c[1]))ct='With both prices at 0, every feasible plan is optimal.';
+    else if(best.idx.length>1){const A=verts[best.idx[0]],B=verts[best.idx[1]];
+      ct='<b>Multiple optima.</b> The revenue line is parallel to an edge, so every point on the edge from '+LETTERS[best.idx[0]]+' '+M('('+fh(A.x)+', '+fh(A.y)+')')+' to '+LETTERS[best.idx[1]]+' '+M('('+fh(B.x)+', '+fh(B.y)+')')+' earns '+fh(best.z)+'. The two end corners are still optimal, so the corner principle survives.';}
+    else{const W=verts[best.idx[0]];ct='The best corner is '+LETTERS[best.idx[0]]+' '+M('('+fh(W.x)+', '+fh(W.y)+')')+' with revenue <b>'+fh(best.z)+'</b>.';}
+    $('#m1-cout').innerHTML=ct;
+    /* step 4 */
+    const v2=vertices2D(EXA.cons.slice(0,2)),b2=bestCorners(v2,S.c),v3=vertices2D(EXA.cons),b3=bestCorners(v3,S.c);
+    const same=b2.z.eq(b3.z);
+    $('#m1-c3out').innerHTML='Optimal revenue with the energy limit: <b>'+fh(b3.z)+'</b>; without it: <b>'+fh(b2.z)+'</b>. '+
+      (same?'<span class="ok">For these prices the energy limit is not binding: dropping it changes nothing (§2.3).</span>':'<span class="no">For these prices the energy limit is binding: it changes the optimum.</span>');
+  }
+  kIn.addEventListener('input',()=>{S.K=+kIn.value;render();});
+  const setC=()=>{S.c=[+c1In.value,+c2In.value];const b=bestCorners(vertices2D(cons()),S.c).z.val();S.K=Math.round(b*0.55/10)*10;kIn.value=S.K;render();};
+  c1In.addEventListener('input',setC);c2In.addEventListener('input',setC);
+  $$('#m1 [data-c]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c.split(',').map(Number);c1In.value=c[0];c2In.value=c[1];setC();}));
+  $('#m1-c3').addEventListener('change',e=>{S.useC3=e.target.checked;S.guess=null;render();});
+  $('#m1-push').addEventListener('click',()=>{const z=bestCorners(vertices2D(cons()),S.c).z.val();animate(S.K,z,900,v=>{S.K=v;kIn.value=v;render();},()=>{S.K=z;render();});});
+  render();
+  fillIn($('#m1-fill'),'the optimal corner',[
+    {label:'It lies on 2x₁ + x₂ = 1000 and x₁ + 2x₂ = 1200. x₁ =',answer:800/3},
+    {label:'x₂ =',answer:1400/3},
+    {label:'optimal revenue =',answer:8000/3}],'Solving the two tight constraints simultaneously gives the corner (800/3, 1400/3).');
+}
+
+/* ===================== MODULE 2 · Ch. 4 ===================== */
+function TableauWidget(host,cfg){
+  const T0=new Tableau(cfg.c,cfg.A,cfg.b);
+  let T=T0.clone(),hist=[],enter=null,seq=[];const runs=[];
+  host.innerHTML='<div class="lpd-row lpd-ui" style="justify-content:space-between"><b class="t"></b><span class="lpd-chips z"></span></div>'+
+    '<div class="lpd-tabwrap"><table class="lpd-tab"></table></div>'+
+    '<div class="lpd-ui stand" style="font-size:13.5px;margin:8px 0"></div>'+
+    '<div class="lpd-ratio lpd-ui"></div>'+
+    '<div class="lpd-row lpd-ui"><button class="lpd-btn rule">Use the book’s rule</button><button class="lpd-btn primary go" disabled>Pivot ▶</button><button class="lpd-btn undo">Undo</button><button class="lpd-btn reset">Reset</button></div>'+
+    '<div class="status"></div><div class="lpd-log"></div>';
+  const q=s=>host.querySelector(s);
+  q('.t').textContent=cfg.title||'';
+  function zChips(){const zs=hist.map(t=>t.alpha).concat([T.alpha]);
+    q('.z').innerHTML=zs.map((z,i)=>'<span class="lpd-chip'+(i===zs.length-1?' acc':'')+'">z = '+ft(z)+'</span>').join('<span style="color:#aab">→</span>');}
+  function render(){
+    const opt=T.isOptimal(),names=T.names,leave=enter!==null?T.leaving(enter):-1,rat=enter!==null?T.ratios(enter):null;
+    let html='<thead><tr><th style="text-align:left">basic</th>'+names.map((nm,j)=>'<th class="'+(enter===j?'sel':'')+'">'+V(nm)+'</th>').join('')+'<th>RHS</th>'+(enter!==null?'<th>ratio</th>':'')+'</tr></thead><tbody>';
+    html+='<tr class="obj"><th>objective</th>'+T.obj.map((v,j)=>{const cand=v.sign()>0;
+      return '<td class="'+(enter===j?'sel':'')+'">'+(cand?'<button class="lpd-cbtn" data-j="'+j+'" title="increase '+names[j]+'">'+fh(v)+'</button>':fh(v))+'</td>';}).join('')+
+      '<td class="rhs">= <i>z</i>'+(T.alpha.isZero()?'':(T.alpha.sign()>0?' '+MINUS+' '+fh(T.alpha):' + '+fh(T.alpha.neg())))+'</td>'+(enter!==null?'<td></td>':'')+'</tr>';
+    T.rows.forEach((r,i)=>{html+='<tr class="'+(i===leave?'leave':'')+'"><th>'+V(names[T.basis[i]])+'</th>'+r.map((v,j)=>'<td class="'+(enter===j?'sel':'')+'">'+fh(v)+'</td>').join('')+
+      '<td class="rhs">'+fh(T.rhs[i])+'</td>'+(enter!==null?'<td class="ratio">'+(rat[i].bound===null?'—':fh(rat[i].bound))+'</td>':'')+'</tr>';});
+    q('.lpd-tab').innerHTML=html+'</tbody>';
+    host.querySelectorAll('.lpd-cbtn').forEach(b=>b.addEventListener('click',()=>{enter=+b.dataset.j;render();}));
+    /* where are we */
+    const nb=[];for(let j=0;j<T.N;j++)if(!T.basis.includes(j))nb.push(j);
+    const vals=names.map((nm,j)=>M(V(nm)+' = '+fh(T.value(j)))).join(', ');
+    q('.stand').innerHTML='Current solution: '+vals+', '+M('<i>z</i> = '+fh(T.alpha))+'<br>'+
+      (cfg.describe?'You are standing on: '+nb.map(j=>'<span class="lpd-chip">'+cfg.describe(j)+'</span>').join(' '):'Non-basic (held at 0): '+nb.map(j=>M(V(names[j]))).join(', '));
+    /* ratio test */
+    let rt='';
+    if(opt){rt='';}
+    else if(enter===null){rt='<p><b>Choose an entering variable:</b> click a blue coefficient in the objective row. A positive coefficient means increasing that variable raises '+M('<i>z</i>')+' by that much per unit.</p>';}
+    else{const xj=V(names[enter]);rt='<p><b>Increase '+M(xj)+' from 0</b> while the other non-basic variables stay at 0. Each row limits how far you can go:</p><ul>';
+      rat.forEach(r=>{const bv=V(names[T.basis[r.i]]);
+        if(r.bound!==null)rt+='<li class="'+(r.i===leave?'min':'')+'">'+M(bv+' = '+fh(T.rhs[r.i])+' '+MINUS+' '+(r.a.eq(1)?'':fh(r.a))+xj+' ≥ 0')+' ⇒ '+M(xj+' ≤ '+fh(r.bound))+'</li>';
+        else if(r.a.sign()<0)rt+='<li>'+M(bv)+' grows as '+M(xj)+' grows (coefficient '+fh(r.a)+'): no limit</li>';
+        else rt+='<li>'+M(xj)+' does not appear in the '+M(bv)+' row: no limit</li>';});
+      rt+='</ul>';
+      if(leave<0)rt+='<p class="no"><b>No row limits '+M(xj)+': the objective can grow forever, so the LP is unbounded.</b></p>';
+      else{const step=rat[leave].bound;rt+='<p>Smallest limit '+fh(step)+' ⇒ <b>'+M(xj)+' enters, '+M(V(names[T.basis[leave]]))+' leaves.</b> The objective rises by '+fh(T.obj[enter])+' × '+fh(step)+' to '+M('<i>z</i> = '+fh(T.alpha.add(T.obj[enter].mul(step))))+'.</p>';}}
+    q('.lpd-ratio').innerHTML=rt;
+    q('.go').disabled=!(enter!==null&&leave>=0);q('.undo').disabled=!hist.length;q('.rule').disabled=opt;
+    /* status */
+    let st='';
+    if(opt){st='<div class="lpd-banner ok"><b>Optimal.</b> No objective coefficient is positive, so increasing any non-basic variable can only lower '+M('<i>z</i>')+'. '+
+      M('<i>z</i>* = '+fh(T.alpha))+' after '+hist.length+' pivot'+(hist.length===1?'':'s')+'.</div>';}
+    q('.status').innerHTML=st;
+    let lg='';if(seq.length)lg='<b>Pivots:</b><ol>'+seq.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+    if(runs.length)lg+='<b>Finished runs:</b> '+runs.map((r,i)=>'<span class="lpd-chip">Run '+(i+1)+': '+r.order+' · '+r.n+' pivots</span>').join(' ');
+    q('.lpd-log').innerHTML=lg;
+    zChips();
+    if(cfg.onRender)cfg.onRender(T,enter,hist);
+  }
+  q('.rule').addEventListener('click',()=>{enter=T.dantzig();render();});
+  q('.go').addEventListener('click',()=>{const r=T.leaving(enter);if(r<0)return;hist.push(T.clone());
+    seq.push(M(V(T.names[enter]))+' enters, '+M(V(T.names[T.basis[r]]))+' leaves → '+M('<i>z</i> = '+fh(T.alpha.add(T.obj[enter].mul(T.rhs[r].div(T.rows[r][enter]))))));
+    T.pivot(enter,r);enter=null;
+    if(T.isOptimal()){const order=hist.map((t,i)=>{const nxt=i+1<hist.length?hist[i+1]:T;return uni(T.names[nxt.basis.find(b=>!t.basis.includes(b))]);}).join(' → ');runs.push({order:order,n:hist.length});}
+    render();});
+  q('.undo').addEventListener('click',()=>{if(!hist.length)return;T=hist.pop();seq.pop();enter=null;render();});
+  q('.reset').addEventListener('click',()=>{T=T0.clone();hist=[];seq=[];enter=null;render();});
+  render();
+  return {get T(){return T;}};
+}
+function initM2(){
+  const plot=new Plot($('#m2-svg'),{x0:0,x1:1250,y0:0,y1:1050,xlabel:'x₁',ylabel:'x₂'});
+  const cs=EXA.cons,poly=region(cs,plot.box());
+  plot.polygon(poly,{fill:COL.feasFill,stroke:COL.feas,'stroke-width':1.5});
+  const m2lab=[[125,800,'start'],[1225,40,'end'],[410,1020,'start']];
+  cs.forEach((c,i)=>{plot.line(c.a,c.b,{stroke:c.color,'stroke-width':2},'fill');plot.text([m2lab[i][0],m2lab[i][1]],c.txt+'  (w'+'₁₂₃'[i]+' = 0)',{class:'lpd-lab',fill:c.color,'text-anchor':m2lab[i][2]},'fill');});
+  function dirOf(T,j){const d=[0,0];for(let k=0;k<2;k++){if(k===j)d[k]=1;else{const i=T.basis.indexOf(k);if(i>=0)d[k]=-T.rows[i][j].val();}}return d;}
+  TableauWidget($('#m2-widget'),{title:'Simplex table · CPU / memory example',c:EXA.c,A:cs.map(c=>c.a),b:cs.map(c=>c.b),
+    describe:j=>(j===0?'x₁ = 0 · x₂-axis':j===1?'x₂ = 0 · x₁-axis':uni('w'+(j-1))+' = 0 · '+cs[j-2].name+' line'),
+    onRender(T,enter,hist){
+      plot.clear('lines','marks','labels');
+      const pts=hist.map(t=>[t.value(0).val(),t.value(1).val()]).concat([[T.value(0).val(),T.value(1).val()]]);
+      if(pts.length>1)plot.polyline(pts,{stroke:COL.ink,'stroke-width':3,'stroke-linejoin':'round'});
+      pts.forEach((p,i)=>{plot.dot(p,i===pts.length-1?9:6,{fill:i===pts.length-1?COL.ink:'#fff',stroke:COL.ink,'stroke-width':2});
+        plot.text(p,String(i),{class:'lpd-vlab','text-anchor':'end'},'labels',-9,-8);});
+      const cur=pts[pts.length-1];
+      if(enter!==null){const d=dirOf(T,enter),rat=T.ratios(enter),lv=T.leaving(enter);
+        const far=[cur[0]+d[0]*5000,cur[1]+d[1]*5000];
+        plot.seg(cur,far,{stroke:COL.accent,'stroke-width':1.2,'stroke-dasharray':'4 4',opacity:.6});
+        if(lv>=0){const t=rat[lv].bound.val();plot.seg(cur,[cur[0]+d[0]*t,cur[1]+d[1]*t],{stroke:COL.accent,'stroke-width':5,'stroke-linecap':'round',opacity:.85});}
+        rat.forEach(r=>{if(r.bound===null)return;const t=r.bound.val(),p=[cur[0]+d[0]*t,cur[1]+d[1]*t];
+          const bj=T.basis[r.i];
+          plot.dot(p,r.i===lv?8:6,{fill:COL.warn,stroke:'#fff','stroke-width':2});
+          plot.text(p,uni(T.names[bj])+' = 0 after '+ft(r.bound),{class:'lpd-lab',fill:'#8a5a00','text-anchor':p[0]>900?'end':'start'},'labels',p[0]>900?-10:10,r.i===lv?-10:14);});
+        if(lv>=0){const bj=T.basis[lv];if(bj>=2){const c=cs[bj-2];plot.line(c.a,c.b,{stroke:c.color,'stroke-width':5,opacity:.35});}}}
+      plot.text([1240,1030],T.isOptimal()?'optimal corner reached':'z = '+ft(T.alpha),{class:'lpd-lab',fill:COL.ink,'text-anchor':'end'});
+    }});
+  TableauWidget($('#m2b-widget'),{title:'Simplex table · three-variable example (§4.3)',c:[5,3,-1],A:[[4,-1,1],[3,2,1],[4,1,-1]],b:[6,9,3]});
+  fillIn($('#m2-fill'),'the three-variable example',[
+    {label:'optimal x₁ =',answer:0},{label:'x₂ =',answer:4},{label:'x₃ =',answer:1},{label:'z* =',answer:11}],
+    'With the book’s rule the method visits z = 0 → 15/4 → 9 → 11.');
+}
+
+/* ===================== MODULE 3 · Ch. 10 ===================== */
+const EXB={c:[5,3,-1],A:[[3,2,1],[4,1,-1]],b:[9,3]};
+function dualCheck(y){ /* y: [Frac,Frac] -> combined coefficients, validity, bound */
+  const comb=EXB.c.map((_,j)=>y[0].mul(EXB.A[0][j]).add(y[1].mul(EXB.A[1][j])));
+  const ok=comb.map((v,j)=>v.cmp(EXB.c[j])>=0);
+  return {comb,ok,valid:ok.every(Boolean)&&y.every(v=>v.sign()>=0),bound:y[0].mul(EXB.b[0]).add(y[1].mul(EXB.b[1]))};}
+function primalCheck(x){const lhs=EXB.A.map(r=>r.reduce((s,a,j)=>s+a*x[j],0));
+  const feas=x.every(v=>v>=-1e-12)&&lhs.every((v,i)=>v<=EXB.b[i]+1e-9);return {feas,lhs,z:EXB.c.reduce((s,c,j)=>s+c*x[j],0)};}
+function initM4(){
+  const S={k:[0,0],bestD:null,bestDy:null,bestP:null,bestPx:null,revealed:false};
+  const y1In=$('#m4-y1'),y2In=$('#m4-y2');
+  const plot=new Plot($('#m4-svg'),{x0:0,x1:3,y0:0,y1:3,W:520,H:440,xstep:0.5,ystep:0.5,xlabel:'y₁',ylabel:'y₂'});
+  const DC=[{a:[3,4],c:5,color:COL.c1,txt:'3y₁ + 4y₂ = 5  (from x₁)',lab:[1.72,0.08,'start']},
+    {a:[2,1],c:3,color:COL.c2,txt:'2y₁ + y₂ = 3  (from x₂)',lab:[1.18,0.72,'start']},
+    {a:[1,-1],c:-1,color:COL.c3,txt:'y₁ − y₂ = −1  (from x₃)',lab:[1.45,2.62,'end']}];
+  const reg=region(DC.map(d=>({a:[-d.a[0],-d.a[1]],b:-d.c})),plot.box());
+  plot.polygon(reg,{fill:COL.feasFill,stroke:COL.feas,'stroke-width':1.2});
+  DC.forEach(d=>{plot.line(d.a,d.c,{stroke:d.color,'stroke-width':2},'fill');plot.text([d.lab[0],d.lab[1]],d.txt,{class:'lpd-lab',fill:d.color,'text-anchor':d.lab[2]},'fill');});
+  const isoL=el('line',{stroke:COL.obj,'stroke-width':2,'stroke-dasharray':'7 5'},plot.L.top);
+  const bestMk=el('circle',{r:7,fill:'none',stroke:COL.accent,'stroke-width':2,'stroke-dasharray':'3 2',visibility:'hidden'},plot.L.top);
+  const handle=el('circle',{r:9,stroke:'#fff','stroke-width':2.5},plot.L.top);
+  plot.drag(handle,p=>{S.k=[clamp(Math.round(p[0]*6),0,18),clamp(Math.round(p[1]*6),0,18)];y1In.value=S.k[0];y2In.value=S.k[1];render();});
+  /* sandwich */
+  const sv=$('#m4-sand');sv.setAttribute('viewBox','0 0 520 110');
+  const sx=v=>30+v/20*460;
+  function sandwich(){sv.innerHTML='';
+    el('line',{x1:sx(0),x2:sx(20),y1:60,y2:60,stroke:COL.axis,'stroke-width':1.5},sv);
+    for(let v=0;v<=20;v+=2){el('line',{x1:sx(v),x2:sx(v),y1:56,y2:64,stroke:COL.axis},sv);el('text',{x:sx(v),y:80,'text-anchor':'middle',class:'lpd-tick'},sv).textContent=v;}
+    const lo=S.bestP===null?0:S.bestP,hi=S.bestD===null?20:Math.min(20,S.bestD.val());
+    el('rect',{x:sx(lo),y:50,width:Math.max(0,sx(hi)-sx(lo)),height:20,fill:'rgba(123,63,201,.12)'},sv);
+    el('text',{x:(sx(lo)+sx(hi))/2,y:100,'text-anchor':'middle',class:'lpd-axlab'},sv).textContent=(S.bestP!==null&&S.bestD!==null&&Math.abs(S.bestP-S.bestD.val())<1e-9)?'z* pinned down':'z* lies somewhere in the shaded interval';
+    if(S.bestP!==null){el('path',{d:'M'+sx(S.bestP)+',48 l-7,-12 l14,0 z',fill:COL.good},sv);el('text',{x:sx(S.bestP),y:30,'text-anchor':'middle',class:'lpd-lab',fill:COL.good},sv).textContent='best plan '+fnum(S.bestP,3);}
+    if(S.bestD!==null&&S.bestD.val()<=20){el('path',{d:'M'+sx(S.bestD.val())+',72 l-7,12 l14,0 z',fill:COL.accent},sv);el('text',{x:sx(S.bestD.val()),y:18,'text-anchor':'middle',class:'lpd-lab',fill:COL.accent},sv).textContent='best bound '+ft(S.bestD);}
+    let g='';
+    if(S.bestP===null&&S.bestD===null)g='Find a valid bound (move the multipliers) and a feasible plan (chips on the left) to squeeze '+M('<i>z</i>*')+'.';
+    else if(S.bestP===null)g='Upper bound '+fh(S.bestD)+'. Now pick a feasible plan to get a lower bound.';
+    else if(S.bestD===null)g='Best plan earns '+fnum(S.bestP,3)+'. Now find a valid upper bound.';
+    else{const gap=S.bestD.val()-S.bestP;
+      if(Math.abs(gap)<1e-9)g='<span class="lpd-badge ok">Certificate of optimality</span> The plan '+M('('+S.bestPx.map(v=>ft(Frac.of(v))).join(', ')+')')+' and the multipliers '+M('('+ft(S.bestDy[0])+', '+ft(S.bestDy[1])+')')+' both give '+fh(S.bestD)+'. By weak duality both are optimal.';
+      else g='Gap '+fnum(gap,3)+'. Relative to the best plan, '+M('(<i>z</i><sub>2</sub> − <i>z</i><sub>1</sub>)/<i>z</i><sub>1</sub>')+' = '+(S.bestP>0?fnum(gap/S.bestP*100,1)+'%':'∞')+', so the best plan is guaranteed to be within that fraction of optimal (§10.1).';}
+    $('#m4-gap').innerHTML=g;}
+  function render(){
+    const y=[F(S.k[0],6),F(S.k[1],6)],r=dualCheck(y);
+    $('#m4-y1v').innerHTML=fh(y[0]);$('#m4-y2v').innerHTML=fh(y[1]);
+    setPt(plot,handle,[y[0].val(),y[1].val()]);handle.setAttribute('fill',r.valid?COL.good:COL.bad);
+    setSeg(plot,isoL,lineInPoly(plot.box(),[9,3],r.bound.val()));
+    $('#m4-ineq').innerHTML='Adding '+fh(y[0])+' × (constraint 1) + '+fh(y[1])+' × (constraint 2) gives<br>'+
+      M(r.comb.map((c,j)=>'('+fh(c)+')'+V('x'+(j+1))).join(' + ')+' ≤ '+fh(r.bound));
+    let t='<thead><tr><th>variable</th><th>combined coefficient</th><th>objective coefficient</th><th>dominates?</th></tr></thead><tbody>';
+    const form=['3y₁ + 4y₂','2y₁ + y₂','y₁ − y₂'];
+    r.comb.forEach((c,j)=>{t+='<tr><td>'+M(V('x'+(j+1)))+'</td><td>'+form[j]+' = '+fh(c)+'</td><td>'+fh(F(EXB.c[j]))+'</td><td class="'+(r.ok[j]?'ok':'no')+'">'+(r.ok[j]?'✓ yes':'✗ no')+'</td></tr>';});
+    $('#m4-dom').innerHTML=t+'</tbody>';
+    const bd=$('#m4-bound');
+    if(r.valid){bd.className='lpd-banner ok';bd.innerHTML='<b>Valid upper bound:</b> every feasible plan has '+M('5<i>x</i><sub>1</sub> + 3<i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> ≤ 9<i>y</i><sub>1</sub> + 3<i>y</i><sub>2</sub> = '+fh(r.bound))+'. Can you push it lower?';
+      if(S.bestD===null||r.bound.cmp(S.bestD)<0){S.bestD=r.bound;S.bestDy=y;}
+      if(!S.revealed){S.revealed=true;$('#m4-dual').classList.add('show');}}
+    else{const bad=r.ok.map((o,j)=>o?null:j).filter(v=>v!==null);bd.className='lpd-banner no';
+      bd.innerHTML='<b>Not a valid bound.</b> For '+bad.map(j=>M(V('x'+(j+1)))).join(' and ')+' the combined coefficient is smaller than the objective coefficient, so a plan that uses '+(bad.length>1?'these variables':'this variable')+' could beat '+fh(r.bound)+'.';}
+    if(S.bestDy){setPt(plot,bestMk,[S.bestDy[0].val(),S.bestDy[1].val()]);bestMk.setAttribute('visibility','visible');}else bestMk.setAttribute('visibility','hidden');
+    sandwich();}
+  y1In.addEventListener('input',()=>{S.k[0]=+y1In.value;render();});y2In.addEventListener('input',()=>{S.k[1]=+y2In.value;render();});
+  $('#m4-book').addEventListener('click',()=>{S.k=[6,12];y1In.value=6;y2In.value=12;render();});
+  $('#m4-reset').addEventListener('click',()=>{S.bestD=S.bestDy=S.bestP=S.bestPx=null;$$('#m4-chips .lpd-btn').forEach(b=>b.classList.remove('primary'));render();});
+  const chips=[[0,0,0],[0.75,0,0],[0,3,0],[0,4,1]];
+  chips.forEach((x,i)=>{const b=h('button',{class:'lpd-btn sm'},'x = ('+x.map(v=>ft(Frac.of(v))).join(', ')+') · z = '+ft(Frac.of(primalCheck(x).z)));
+    b.addEventListener('click',()=>{b.classList.add('primary');usePrimal(x);});$('#m4-chips').appendChild(b);});
+  function usePrimal(x){const r=primalCheck(x);if(r.feas&&(S.bestP===null||r.z>S.bestP)){S.bestP=r.z;S.bestPx=x;}sandwich();return r;}
+  $('#m4-test').addEventListener('click',()=>{const x=['#m4-x1','#m4-x2','#m4-x3'].map(s=>parseNum($(s).value));const out=$('#m4-pout');out.style.display='block';
+    if(x.some(v=>!isFinite(v))){out.innerHTML='<span class="no">Enter three numbers.</span>';return;}
+    const r=usePrimal(x);
+    out.innerHTML=(r.feas?'<b class="ok">Feasible.</b> ':'<b class="no">Infeasible.</b> ')+'Constraint 1: '+fnum(r.lhs[0],3)+' ≤ 9 '+(r.lhs[0]<=9+1e-9?'✓':'✗')+', constraint 2: '+fnum(r.lhs[1],3)+' ≤ 3 '+(r.lhs[1]<=3+1e-9?'✓':'✗')+
+      (x.some(v=>v<0)?', and every x must be ≥ 0 ✗':'')+'. Objective = '+fnum(r.z,3)+'.';});
+  render();
+  fillIn($('#m4-fill'),'the smallest bound',[{label:'smallest valid bound =',answer:11},{label:'at y₁ =',answer:2/3},{label:'y₂ =',answer:5/3}],
+    'The best bound equals the value 11 of the plan (0, 4, 1): the dual optimum matches the primal optimum. Chapter 11 shows this always happens (strong duality).');
+}
+
+/* ===================== MODULE 4 · Ch. 12 ===================== */
+const EXC={c:[2400,3200],A:[[100,40],[200,400],[0,1]],b:[10000,60000,140]};
+function cloud(b2){const T=new Tableau(EXC.c,EXC.A,[EXC.b[0],b2,EXC.b[2]]);T.solve();return T;}
+function initM6(){
+  const S={b:60000,p:5};const bIn=$('#m6-b'),pIn=$('#m6-p');
+  const plot=new Plot($('#m6-svg'),{x0:0,x1:130,y0:0,y1:240,xlabel:'x₁ (memory-intensive contracts)',ylabel:'x₂ (storage-intensive)'});
+  plot.line([200,400],60000,{stroke:'#aab','stroke-width':1.5,'stroke-dasharray':'5 4'},'grid');
+  /* value curve */
+  const cv=new Plot($('#m6-curve'),{x0:0,x1:90000,y0:0,y1:600000,W:520,H:300,pad:{l:56,b:40},xstep:20000,ystep:100000,xlabel:'disk capacity (GB)',ylabel:'optimal revenue ($)'});
+  const pts=[];for(let b=0;b<=90000;b+=400)pts.push([b,cloud(b).alpha.val()]);
+  cv.polyline(pts,{stroke:COL.obj,'stroke-width':2.5},'fill');
+  /* label each linear piece with its slope */
+  const pieces=[];let start=0;
+  for(let i=1;i<pts.length;i++){const s=(pts[i][1]-pts[i-1][1])/400;const s0=(pts[start+1][1]-pts[start][1])/400;
+    if(Math.abs(s-s0)>1e-6){pieces.push([start,i-1,s0]);start=i-1;}}
+  pieces.push([start,pts.length-1,(pts[start+1][1]-pts[start][1])/400]);
+  pieces.forEach((pc,k)=>{const a=pts[pc[0]],b=pts[pc[1]];const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    const last=k===pieces.length-1;cv.text(last?b:mid,'slope '+fnum(pc[2],2)+' $/GB',{class:'lpd-lab',fill:COL.obj,'text-anchor':last?'end':'start'},'fill',last?-4:8,last?16:(k===0?-6:18));
+    if(k>0){cv.seg([a[0],0],[a[0],a[1]],{stroke:'#c9cdd6','stroke-dasharray':'3 3'},'grid');cv.text([a[0],0],fnum(a[0],0),{class:'lpd-tick','text-anchor':'middle'},'grid',0,30);}});
+  const cMark=el('circle',{r:7,fill:COL.c2,stroke:'#fff','stroke-width':2},cv.L.top);
+  const cGuide=el('line',{stroke:COL.c2,'stroke-width':1,'stroke-dasharray':'3 3'},cv.L.top);
+  function render(){
+    const b=S.b,T=cloud(b),x=[T.value(0),T.value(1)],z=T.alpha,eps=b-60000;
+    const zR=cloud(b+1).alpha.sub(z),zL=b>0?z.sub(cloud(b-1).alpha):null,y=T.dual();
+    bIn.value=b;$('#m6-bv').textContent=fnum(b,0);$('#m6-b-inline').textContent=fnum(b,0);
+    /* region */
+    const cons=EXC.A.map((a,i)=>({a,b:i===1?b:EXC.b[i]}));
+    plot.clear('fill','lines','marks','labels');
+    plot.polygon(region(cons,plot.box()),{fill:COL.feasFill,stroke:COL.feas,'stroke-width':1.5});
+    const colors=[COL.c1,COL.c2,COL.c3];
+    cons.forEach((c,i)=>plot.line(c.a,c.b,{stroke:colors[i],'stroke-width':i===1?3:2}));
+    plot.text([101,12],'RAM',{class:'lpd-lab',fill:COL.c1,'text-anchor':'start'});
+    plot.text([2,140],'cap x₂ ≤ 140',{class:'lpd-lab',fill:COL.c3,'text-anchor':'start'},'labels',4,-7);
+    const dseg=lineInPoly(plot.box(),[200,400],b);if(dseg){const e=dseg[0][0]>dseg[1][0]?dseg[0]:dseg[1];plot.text(e,'disk '+fnum(b,0),{class:'lpd-lab',fill:COL.c2,'text-anchor':'end'},'labels',-4,-8);}
+    const xo=[x[0].val(),x[1].val()];
+    plot.line([2400,3200],z.val(),{stroke:COL.obj,'stroke-width':1.5,'stroke-dasharray':'7 5'});
+    plot.dot(xo,8,{fill:'#f5c542',stroke:COL.ink,'stroke-width':2});
+    plot.text(xo,'('+ft(x[0])+', '+ft(x[1])+')',{class:'lpd-lab',fill:COL.ink,'text-anchor':'start'},'labels',10,-10);
+    /* curve marker */
+    setPt(cv,cMark,[b,z.val()]);const g0=cv.P([b,0]),g1=cv.P([b,z.val()]);
+    cGuide.setAttribute('x1',g0[0]);cGuide.setAttribute('y1',g0[1]);cGuide.setAttribute('x2',g1[0]);cGuide.setAttribute('y2',g1[1]);
+    /* solution readout */
+    const dz=z.sub(520000);
+    $('#m6-sol').innerHTML='Optimal plan '+M('<i>x</i>* = ('+fh(x[0])+', '+fh(x[1])+')')+', revenue <span class="big">$'+fh(z)+'</span><br>'+
+      'Change from the book’s 60,000 GB: '+M('<i>ε</i> = '+fmtInt(eps))+' GB → revenue change <b>'+fh(dz)+'</b>; the prediction '+M('7<i>ε</i> = '+fmtInt(7*eps))+' is '+
+      (dz.eq(7*eps)?'<b class="ok">exact</b>.':'<b class="no">no longer exact</b>: the basis has changed.');
+    /* final tableau with epsilon (book p. 99) */
+    const rows=[['w3',F(15).sub(F(eps,320)),'15 − ε/320'],['x1',F(50).sub(F(eps,800)),'50 − ε/800'],['x2',F(125).add(F(eps,320)),'125 + ε/320']];
+    const okBasis=rows.every(r=>r[1].sign()>=0);
+    let tb='<div style="font-size:13px;color:var(--muted);margin-bottom:4px">Right-hand side of the book’s final table after replacing 60,000 by 60,000 + <i>ε</i> (here <i>ε</i> = '+fmtInt(eps)+')</div>'+
+      '<table class="lpd-t"><thead><tr><th>basic variable</th><th>formula</th><th>value</th></tr></thead><tbody>'+
+      '<tr><td>objective <i>z</i></td><td>520000 + 7ε</td><td>'+fh(F(520000+7*eps))+'</td></tr>';
+    rows.forEach(r=>{tb+='<tr class="'+(r[1].sign()<0?'hl':'')+'"><td>'+M(V(r[0]))+'</td><td>'+r[2]+'</td><td class="'+(r[1].sign()<0?'no':'')+'">'+fh(r[1])+'</td></tr>';});
+    tb+='</tbody></table>';
+    tb+=okBasis?'<div class="lpd-banner ok">All right-hand sides are ≥ 0, so the book’s basis is still optimal and every extra GB is worth exactly <b>$7</b>. This holds for −40,000 ≤ <i>ε</i> ≤ 4,800.</div>'
+      :'<div class="lpd-banner no">A right-hand side is negative: that “solution” is infeasible. The simplex method has to pivot to a new basis, and the price of disk changes. Compare the slopes on the curve.</div>';
+    $('#m6-tab').innerHTML=tb;
+    /* prices */
+    const names=['RAM (GB)','disk (GB)','contract cap'],caps=[EXC.b[0],b,EXC.b[2]];
+    let pr='<table class="lpd-t"><thead><tr><th>resource</th><th>capacity</th><th>used</th><th>slack</th><th>shadow price <i>y</i>*</th></tr></thead><tbody>';
+    EXC.A.forEach((a,i)=>{const used=x[0].mul(a[0]).add(x[1].mul(a[1])),sl=T.value(2+i);
+      pr+='<tr><td>'+names[i]+'</td><td>'+fmtInt(caps[i])+'</td><td>'+fh(used)+'</td><td>'+fh(sl)+'</td><td><b>'+fh(y[i])+'</b></td></tr>';});
+    pr+='</tbody></table><p style="font-size:13.5px;margin:8px 0 0">Every resource with positive slack has price 0: unused capacity is worth nothing at the margin. ';
+    if(zL!==null&&!zL.eq(zR))pr+='<span class="lpd-badge no">kink</span> At '+fmtInt(b)+' GB the optimum is <b>degenerate</b> (a basic variable equals 0). One more GB is worth <b>$'+fh(zR)+'</b>, but one GB less costs <b>$'+fh(zL)+'</b>. The single number reported by the solver cannot describe both directions (§12.3).';
+    else pr+='Here one more GB of disk is worth exactly <b>$'+fh(zR)+'</b>.';
+    $('#m6-prices').innerHTML=pr+'</p>';
+    /* supplier */
+    $('#m6-pv').textContent='$'+fnum(S.p,1);const of=$('#m6-offer');
+    const v=zR.val();
+    if(v>S.p){of.className='lpd-banner ok';of.innerHTML='<b>Buy (a small amount).</b> An extra GB adds $'+fh(zR)+' of revenue but costs $'+fnum(S.p,2)+'. Net gain about $'+fnum(v-S.p,2)+' per GB while the price stays valid.';}
+    else if(v===S.p){of.className='lpd-banner info';of.innerHTML='<b>Indifferent.</b> The offer equals the marginal value $'+fh(zR)+'.';}
+    else{of.className='lpd-banner no';of.innerHTML='<b>Decline.</b> An extra GB adds only $'+fh(zR)+' of revenue, less than the $'+fnum(S.p,2)+' it costs.';}
+  }
+  bIn.addEventListener('input',()=>{S.b=+bIn.value;render();});
+  pIn.addEventListener('input',()=>{S.p=+pIn.value;render();});
+  $$('#m6 [data-b]').forEach(bt=>bt.addEventListener('click',()=>{const to=+bt.dataset.b,from=S.b;animate(from,to,700,v=>{S.b=Math.round(v/400)*400;render();},()=>{S.b=to;render();});}));
+  render();
+  fillIn($('#m6-fill'),'reading prices',[
+    {label:'disk price y₂* at 60,000 GB = $',answer:7},{label:'RAM price y₁* = $',answer:10},{label:'revenue at 64,800 GB = $',answer:553600}],
+    'Between 20,000 and 64,800 GB the revenue grows by $7 per GB: 520,000 + 7 × 4,800 = 553,600.');
+}
+
+/* ===================== SELF-TEST (values from the book) ===================== */
+function selfTest(){
+  const R=[];const t=(name,ok)=>R.push({name,ok:!!ok});
+  const vA=vertices2D(EXA.cons),bA=bestCorners(vA,[3,4]);
+  t('Ch2: z* = 8000/3',bA.z.eq(F(8000,3)));
+  t('Ch2: x* = (800/3, 1400/3)',bA.idx.length===1&&vA[bA.idx[0]].x.eq(F(800,3))&&vA[bA.idx[0]].y.eq(F(1400,3)));
+  const bA2=bestCorners(vA,[2,4]);t('Ch2: 2x1+4x2 gives 2400 with multiple optima',bA2.z.eq(2400)&&bA2.idx.length===2);
+  t('Ch2: dropping x1<=400 keeps the optimum',bestCorners(vertices2D(EXA.cons.slice(0,2)),[3,4]).z.eq(F(8000,3)));
+  let T=new Tableau(EXA.c,EXA.cons.map(c=>c.a),EXA.cons.map(c=>c.b));const zs=[T.alpha];
+  while(!T.isOptimal()){const j=T.dantzig();T.pivot(j,T.leaving(j));zs.push(T.alpha);}
+  t('Ch4: book rule visits z = 0, 2400, 8000/3',zs.length===3&&zs[1].eq(2400)&&zs[2].eq(F(8000,3)));
+  t('Ch4: visits (0,600) then (800/3,1400/3)',T.value(0).eq(F(800,3))&&T.value(1).eq(F(1400,3))&&T.value(4).eq(F(400,3)));
+  T=new Tableau(EXA.c,EXA.cons.map(c=>c.a),EXA.cons.map(c=>c.b));T.pivot(0,T.leaving(0));let n=1;
+  while(!T.isOptimal()){const j=T.dantzig();T.pivot(j,T.leaving(j));n++;}
+  t('Ch4: entering x1 first needs 3 pivots to the same optimum',n===3&&T.alpha.eq(F(8000,3)));
+  T=new Tableau([5,3,-1],[[4,-1,1],[3,2,1],[4,1,-1]],[6,9,3]);const zb=[T.alpha];
+  while(!T.isOptimal()){const j=T.dantzig();T.pivot(j,T.leaving(j));zb.push(T.alpha);}
+  t('Ch4.3: z = 0, 15/4, 9, 11',zb.map(String).join()==='0,15/4,9,11');
+  t('Ch4.3: x* = (0,4,1), w1 = 9',T.value(0).isZero()&&T.value(1).eq(4)&&T.value(2).eq(1)&&T.value(3).eq(9));
+  t('Ch10: multipliers (1,2) give the valid bound 15',(()=>{const r=dualCheck([F(1),F(2)]);return r.valid&&r.bound.eq(15);})());
+  T=new Tableau(EXB.c,EXB.A,EXB.b);T.solve();const yB=T.dual();
+  t('Ch11: optimal dual (2/3, 5/3), value 11',yB[0].eq(F(2,3))&&yB[1].eq(F(5,3))&&T.alpha.eq(11)&&dualCheck(yB).valid&&dualCheck(yB).bound.eq(11));
+  const C=cloud(60000),yC=C.dual();
+  t('Ch12: x* = (50,125), z* = 520000',C.value(0).eq(50)&&C.value(1).eq(125)&&C.alpha.eq(520000));
+  t('Ch12: y* = (10, 7, 0)',yC[0].eq(10)&&yC[1].eq(7)&&yC[2].eq(0));
+  const z=b=>cloud(b).alpha;
+  t('Ch12: slopes 12 / 7 / 0 with kinks at 20000 and 64800',z(20000).sub(z(19999)).eq(12)&&z(20001).sub(z(20000)).eq(7)&&z(64800).sub(z(64799)).eq(7)&&z(64801).sub(z(64800)).eq(0)&&z(64800).eq(553600));
+  return R;}
+
+/* ===================== BOOT ===================== */
+function boot(){
+  const inits=[['m1',initM1],['m2',initM2],['m4',initM4],['m6',initM6]];
+  inits.forEach(([id,fn])=>{try{fn();}catch(e){console.error('init '+id+' failed',e);const s=document.getElementById(id);if(s)s.insertAdjacentHTML('beforeend','<div class="lpd-banner no">This module failed to load: '+e.message+'</div>');}});
+  /* nav highlighting + progress */
+  const links=$$('.lpd-nav a[data-sec]'),secs=links.map(a=>document.getElementById(a.dataset.sec)),bar=$('#lpd-progress');
+  const onScroll=()=>{const y=window.scrollY+120;let cur=null;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)cur=i;});
+    links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+    const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(max>0?window.scrollY/max*100:0)+'%';};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const qs=new URLSearchParams(location.search);
+  const mod=qs.get('module');const map={m1:'m1',m2:'m2',m3:'m4',m4:'m6',m6:'m6'};
+  if(mod&&map[mod]){const s=document.getElementById(map[mod]);if(s)setTimeout(()=>s.scrollIntoView(),50);}
+  if(qs.get('selftest')){const R=selfTest(),pass=R.filter(r=>r.ok).length;console.table(R);
+    const d=h('div',{class:'lpd-selftest',role:'status'},'<b>Self-test: '+pass+'/'+R.length+' passed</b>'+R.filter(r=>!r.ok).map(r=>'<div class="f">✗ '+r.name+'</div>').join(''));
+    document.getElementById('lp-demo').appendChild(d);}
+  window.LPDemo={selfTest,Frac,Tableau};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+</body>
+</html>
