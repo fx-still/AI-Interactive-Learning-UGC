@@ -29,7 +29,9 @@ body{margin:0;background:#fbfaf6}
 
 /* nav */
 .lpd-nav{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.lpd-nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 24px;font-size:14px;overflow-x:auto}
+.lpd-nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 24px;font-size:14px;overflow-x:auto;scrollbar-width:none}
+.lpd-nav-in::-webkit-scrollbar{display:none}
+@media(max-width:860px){.lpd-brand{display:none}.lpd-nav-in{gap:4px;padding:8px 12px}}
 .lpd-brand{font-weight:700;white-space:nowrap}
 .lpd-nav a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:4px 8px;border-radius:6px}
 .lpd-nav a.on{color:var(--accent);background:var(--accent-soft)}
@@ -142,6 +144,38 @@ table.lpd-tab tr.leave td.ratio{color:var(--warn);font-weight:700}
 @keyframes lpdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 pre.lpd-code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:#1f2430;color:#e6e9ef;border-radius:10px;padding:12px 14px;overflow-x:auto}
 
+/* quiz */
+.lpd-quiz{background:#fff;border:1px solid var(--line);border-top:4px solid var(--obj);border-radius:14px;padding:16px 18px;margin:24px 0;font-size:14.5px}
+.lpd-quiz .qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-weight:600}
+.lpd-quiz .qk{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#fff;background:var(--obj);border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:1px}
+.lpd-quiz .qdots{display:flex;gap:7px;flex:none}
+.lpd-quiz .qd{width:24px;height:24px;border-radius:50%;border:0;padding:0;background:#e6e8ee;color:#5d6678;font:600 11.5px/24px system-ui,sans-serif;text-align:center;cursor:pointer}
+.lpd-quiz .qd:hover{filter:brightness(.94)}
+.lpd-quiz .qd.ok,.lpd-quiz .qd.mid,.lpd-quiz .qd.no{color:#fff}
+.lpd-quiz .qd.cur{outline:2px solid var(--obj);outline-offset:2px}
+.lpd-quiz .qd.ok{background:var(--good)} .lpd-quiz .qd.mid{background:#e0a020} .lpd-quiz .qd.no{background:var(--bad)}
+.lpd-quiz .qmeta{font-size:12px;color:var(--muted);margin:2px 0 4px}
+.lpd-quiz .qp{font-size:15.5px;line-height:1.55;margin:4px 0 12px}
+.lpd-quiz .qopts{display:grid;gap:8px}
+.lpd-quiz .qopt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);border:1.5px solid #d5d9e1;background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer}
+.lpd-quiz .qopt:hover:not(:disabled){border-color:var(--obj)}
+.lpd-quiz .qopt.sel{border-color:var(--obj);background:#f3eefc}
+.lpd-quiz .qopt.right{border-color:var(--good);background:var(--good-soft)}
+.lpd-quiz .qopt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.8}
+.lpd-quiz .qopt:disabled{cursor:default}
+.lpd-quiz .ql{flex:none;font-weight:700;width:22px;height:22px;border-radius:50%;background:#eef0f4;text-align:center;line-height:22px;font-size:12px}
+.lpd-quiz .qtask{background:var(--warn-soft);border-radius:10px;padding:8px 12px;font-size:13.5px}
+.lpd-quiz .qfb{margin-top:10px;border-radius:10px;line-height:1.55}
+.lpd-quiz .qfb.ok,.lpd-quiz .qfb.no,.lpd-quiz .qfb.info{padding:9px 12px}
+.lpd-quiz .qfb.ok{background:var(--good-soft)} .lpd-quiz .qfb.no{background:var(--bad-soft)} .lpd-quiz .qfb.info{background:var(--accent-soft)}
+.lpd-quiz .qend{text-align:center;padding:6px 0}
+.lpd-quiz .qscore{font-size:36px;font-weight:700;color:var(--obj);line-height:1.2}
+.lpd-quiz .qend ul{list-style:none;padding:0;margin:12px auto;display:inline-block;text-align:left}
+.lpd-quiz .qend li{margin:3px 0}
+.lpd-quiz .qrev{font:14px system-ui,sans-serif;background:none;border:0;padding:3px 6px;border-radius:6px;cursor:pointer;color:var(--ink);text-align:left}
+.lpd-quiz .qrev:hover{background:#f3f0fb}
+.lpd-quiz .qrev.ok{color:var(--good)} .lpd-quiz .qrev.no{color:var(--bad)}
+
 /* footer */
 .lpd-foot{max-width:1180px;margin:0 auto;padding:36px 24px 60px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);font-family:system-ui,sans-serif}
 .lpd-selftest{position:fixed;right:14px;bottom:14px;z-index:50;font:12px system-ui,sans-serif;background:#1f2430;color:#fff;border-radius:10px;padding:8px 12px;max-width:360px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
@@ -221,6 +255,7 @@ pre.lpd-code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;back
       <div class="lpd-key"><b>Key idea</b>An optimal solution of a linear program can always be found at a corner point of the feasible region. There are infinitely many feasible plans but only finitely many corners, so an algorithm only has to search the corners cleverly. That algorithm is the simplex method in Module 2.</div>
 
       <div id="m1-fill"></div>
+      <div id="m1-quiz"></div>
     </div>
     <div class="lpd-sticky"><div class="lpd-card lpd-plot">
       <svg id="m1-svg" aria-label="Feasible region chart"></svg>
@@ -251,10 +286,14 @@ pre.lpd-code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;back
   <p>The same moves work when there is nothing to draw. Here is the three-variable example of §4.3. Use only the table: choose an entering variable, read the ratio test, pivot, and stop when no objective coefficient is positive.</p>
   <table class="lpd-lp">
     <tr><td class="k">max</td><td>5<i>x</i><sub>1</sub> + 3<i>x</i><sub>2</sub> − <i>x</i><sub>3</sub></td></tr>
-    <tr><td class="k">s.t.</td><td>4<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> ≤ 6,&nbsp;&nbsp; 3<i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> ≤ 9,&nbsp;&nbsp; 4<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> ≤ 3,&nbsp;&nbsp; <i>x</i> ≥ 0</td></tr>
+    <tr><td class="k">s.t.</td><td>4<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> ≤ 6</td></tr>
+    <tr><td></td><td>3<i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> ≤ 9</td></tr>
+    <tr><td></td><td>4<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> ≤ 3</td></tr>
+    <tr><td></td><td><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub> ≥ 0</td></tr>
   </table>
   <div class="lpd-card" id="m2b-widget"></div>
   <div id="m2-fill"></div>
+      <div id="m2-quiz"></div>
 </section>
 
 <!-- ============================ MODULE 3 (Ch10) ============================ -->
@@ -297,6 +336,7 @@ pre.lpd-code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;back
       </div>
       <div class="lpd-key"><b>Weak duality</b>Every feasible dual solution gives a value at least as large as every feasible primal solution. So if you ever find a primal plan and a dual multiplier vector with <em>equal</em> values, the sandwich collapses: both are optimal, and no further search is needed (§10.5).</div>
       <div id="m4-fill"></div>
+      <div id="m4-quiz"></div>
     </div>
     <div class="lpd-sticky">
       <div class="lpd-card lpd-plot">
@@ -353,6 +393,7 @@ pre.lpd-code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;back
       ramConst           10
       stoConst            7</pre>
       <div id="m6-fill"></div>
+      <div id="m6-quiz"></div>
     </div>
     <div class="lpd-sticky">
       <div class="lpd-card lpd-plot">
@@ -536,6 +577,63 @@ function fillIn(host,title,items,okMsg){const box=h('div',{class:'lpd-fill lpd-u
     fb.className='lpd-fb '+(all?'ok':'no');fb.innerHTML=all?'✓ Correct. '+(okMsg||''):'Not yet. Fractions like 800/3 are fine.';};
   btn.addEventListener('click',check);items.forEach(it=>it.inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();}));host.appendChild(box);}
 
+/* ---- interactive quiz (jump between questions, instant feedback) ---- */
+const STATE={};
+function Quiz(host,title,qs,opts){
+  opts=opts||{};
+  if(opts.taskFirst)qs=qs.filter(q=>q.type==='task').concat(qs.filter(q=>q.type!=='task'));
+  const box=h('div',{class:'lpd-quiz lpd-ui'});host.appendChild(box);
+  const TYPE={mc:'Multiple choice',num:'Numeric answer',task:'Hands-on task'};
+  const fresh=()=>({sel:null,val:'',tries:0,answered:false,fb:'',fbc:'',wrongs:new Set(),res:null});
+  let st=qs.map(fresh),i=0,finished=false;
+  const allDone=()=>st.every(s=>s.answered);
+  function go(k){i=k;finished=false;render();}
+  function ansText(q){return q.type==='mc'?'ABCD'[q.answer]+'. '+q.options[q.answer]:(q.answerText||ft(Frac.of(q.answer)));}
+  function check(){const q=qs[i],s=st[i];let ok,why='';
+    if(q.type==='mc'){if(s.sel===null){s.fb='Pick an option first.';s.fbc='info';render();return;}ok=s.sel===q.answer;}
+    else if(q.type==='num'){const v=parseNum(s.val);if(!isFinite(v)){s.fb='Enter a number. Fractions like 800/3 are fine.';s.fbc='info';render();return;}
+      ok=Math.abs(v-q.answer)<=(q.tol!==undefined?q.tol:Math.max(0.01,Math.abs(q.answer)*1e-4));}
+    else{let r;try{r=q.check();}catch(e){r='The module above is not available.';}ok=r===true;if(typeof r==='string')why=r+' ';}
+    s.tries++;
+    if(ok){s.answered=true;s.res=(s.tries===1||q.type==='task')?'first':'later';s.fb='<b>✓ Correct.</b> '+q.explain;s.fbc='ok';}
+    else if(q.type==='task'){s.fb='<b>Not yet.</b> '+why+'Hint: '+q.hint;s.fbc='no';}
+    else if(s.tries===1){if(q.type==='mc')s.wrongs.add(s.sel);s.sel=null;s.fb='<b>Not quite.</b> Hint: '+q.hint+' Try once more.';s.fbc='no';}
+    else{if(q.type==='mc')s.wrongs.add(s.sel);s.answered=true;s.res='missed';s.fb='<b>Answer: '+ansText(q)+'</b><br>'+q.explain;s.fbc='no';}
+    render();}
+  function giveUp(){const q=qs[i],s=st[i];s.answered=true;s.res='missed';s.fb='<b>Solution.</b> '+(q.solution||q.explain);s.fbc='info';render();}
+  function nextIdx(){for(let k=1;k<=qs.length;k++){const j=(i+k)%qs.length;if(!st[j].answered)return j;}return -1;}
+  function dots(){return qs.map((q,k)=>{const r=st[k].res;
+    return '<button class="qd'+(r==='first'?' ok':r==='later'?' mid':r==='missed'?' no':'')+(k===i&&!finished?' cur':'')+'" data-i="'+k+'" title="Question '+(k+1)+(q.type==='task'?' · hands-on task':'')+'" aria-label="Go to question '+(k+1)+'">'+(q.type==='task'?'✋':(k+1))+'</button>';}).join('');}
+  function render(){
+    let html='<div class="qh"><div><span class="qk">Quick quiz</span> '+title+'</div><div class="qdots">'+dots()+'</div></div>';
+    if(finished){const first=st.filter(s=>s.res==='first').length;
+      html+='<div class="qend"><div class="qscore">'+first+' / '+qs.length+'</div><div style="color:var(--muted)">correct on the first try · click a question to review it</div><ul>'+
+        qs.map((q,k)=>{const r=st[k].res;return '<li><button class="qrev '+(r==='first'?'ok':r==='missed'?'no':'')+'" data-i="'+k+'">'+(r==='first'?'✓':r==='later'?'↻':'✗')+' '+(k+1)+'. '+q.short+'</button></li>';}).join('')+
+        '</ul><div><button class="lpd-btn qretry">Retake the quiz</button></div></div>';
+      box.innerHTML=html;
+      box.querySelector('.qretry').onclick=()=>{st=qs.map(fresh);go(0);};
+    }else{
+      const q=qs[i],s=st[i];
+      html+='<div class="qmeta">Question '+(i+1)+' of '+qs.length+' · '+TYPE[q.type]+'</div><div class="qp">'+q.prompt+'</div>';
+      if(q.type==='mc')html+='<div class="qopts">'+q.options.map((o,k)=>{const cls=(s.sel===k&&!s.answered?' sel':'')+(s.answered&&k===q.answer?' right':'')+(s.wrongs.has(k)?' wrong':'');
+        return '<button class="qopt'+cls+'" data-k="'+k+'"'+(s.answered||s.wrongs.has(k)?' disabled':'')+'><span class="ql">'+'ABCD'[k]+'</span><span>'+o+'</span></button>';}).join('')+'</div>';
+      if(q.type==='num')html+='<div class="lpd-row"><input class="lpd-in qin" style="width:130px" placeholder="your answer"'+(s.answered?' disabled':'')+'>'+(q.unit?'<span>'+q.unit+'</span>':'')+'</div>';
+      if(q.type==='task')html+='<div class="qtask">↗ Do this in the module above, then press <b>Check my work</b>. The quiz reads the live state of the chart.</div>';
+      html+='<div class="qfb '+s.fbc+'">'+s.fb+'</div><div class="lpd-row qnav"><button class="lpd-btn qprev"'+(i===0?' disabled':'')+'>← Previous</button>';
+      if(!s.answered){html+='<button class="lpd-btn primary qcheck">'+(q.type==='task'?'Check my work':'Check')+'</button>';
+        if(q.type==='task'&&s.tries>0)html+='<button class="lpd-btn qgive">Show a solution</button>';}
+      const nx=nextIdx();
+      if(s.answered)html+=nx<0?'<button class="lpd-btn primary qfinish">See my score</button>':'<button class="lpd-btn primary qnext">Next question ▶</button>';
+      else if(qs.length>1)html+='<button class="lpd-btn qskip">Skip →</button>';
+      box.innerHTML=html+'</div>';
+      box.querySelectorAll('.qopt').forEach(b=>b.addEventListener('click',()=>{s.sel=+b.dataset.k;if(s.fbc==='info'){s.fb='';s.fbc='';}render();}));
+      const inp=box.querySelector('.qin');if(inp){inp.value=s.val;inp.addEventListener('input',()=>{s.val=inp.value;});inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});}
+      const on=(c,f)=>{const b=box.querySelector(c);if(b)b.onclick=f;};
+      on('.qcheck',check);on('.qgive',giveUp);on('.qprev',()=>go(i-1));
+      on('.qnext',()=>go(nx));on('.qskip',()=>go((i+1)%qs.length));on('.qfinish',()=>{finished=true;render();});}
+    box.querySelectorAll('.qd,.qrev').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));}
+  render();}
+
 /* ===================== MODULE 1 · Ch. 2 ===================== */
 const EXA={c:[3,4],cons:[
   {a:[2,1],b:1000,color:COL.c1,name:'CPUs',txt:'2x₁ + x₂ = 1000',lab:[25,975,'start']},
@@ -543,7 +641,7 @@ const EXA={c:[3,4],cons:[
   {a:[1,0],b:400,color:COL.c3,name:'energy limit',txt:'x₁ = 400',lab:[410,1020,'start']}]};
 function initM1(){
   const plot=new Plot($('#m1-svg'),{x0:0,x1:1250,y0:0,y1:1050,xlabel:'x₁ (CPU-intensive)',ylabel:'x₂ (memory-intensive)'});
-  const S={c:[3,4],K:1500,useC3:true,plan:[250,300],guess:null,revealed:false};
+  const S={c:[3,4],K:1500,useC3:true,plan:[250,300],guess:null,revealed:false};STATE.m1=S;
   const kIn=$('#m1-k'),c1In=$('#m1-c1'),c2In=$('#m1-c2');
   const isoVis=el('line',{stroke:COL.obj,'stroke-width':2,'stroke-dasharray':'7 5'},plot.L.top);
   const isoGrab=el('line',{stroke:'transparent','stroke-width':20},plot.L.top);
@@ -692,7 +790,7 @@ function TableauWidget(host,cfg){
   q('.undo').addEventListener('click',()=>{if(!hist.length)return;T=hist.pop();seq.pop();enter=null;render();});
   q('.reset').addEventListener('click',()=>{T=T0.clone();hist=[];seq=[];enter=null;render();});
   render();
-  return {get T(){return T;}};
+  return {get T(){return T;},get runs(){return runs;}};
 }
 function initM2(){
   const plot=new Plot($('#m2-svg'),{x0:0,x1:1250,y0:0,y1:1050,xlabel:'x₁',ylabel:'x₂'});
@@ -701,7 +799,7 @@ function initM2(){
   const m2lab=[[125,800,'start'],[1225,40,'end'],[410,1020,'start']];
   cs.forEach((c,i)=>{plot.line(c.a,c.b,{stroke:c.color,'stroke-width':2},'fill');plot.text([m2lab[i][0],m2lab[i][1]],c.txt+'  (w'+'₁₂₃'[i]+' = 0)',{class:'lpd-lab',fill:c.color,'text-anchor':m2lab[i][2]},'fill');});
   function dirOf(T,j){const d=[0,0];for(let k=0;k<2;k++){if(k===j)d[k]=1;else{const i=T.basis.indexOf(k);if(i>=0)d[k]=-T.rows[i][j].val();}}return d;}
-  TableauWidget($('#m2-widget'),{title:'Simplex table · CPU / memory example',c:EXA.c,A:cs.map(c=>c.a),b:cs.map(c=>c.b),
+  STATE.m2=TableauWidget($('#m2-widget'),{title:'Simplex table · CPU / memory example',c:EXA.c,A:cs.map(c=>c.a),b:cs.map(c=>c.b),
     describe:j=>(j===0?'x₁ = 0 · x₂-axis':j===1?'x₂ = 0 · x₁-axis':uni('w'+(j-1))+' = 0 · '+cs[j-2].name+' line'),
     onRender(T,enter,hist){
       plot.clear('lines','marks','labels');
@@ -736,7 +834,7 @@ function dualCheck(y){ /* y: [Frac,Frac] -> combined coefficients, validity, bou
 function primalCheck(x){const lhs=EXB.A.map(r=>r.reduce((s,a,j)=>s+a*x[j],0));
   const feas=x.every(v=>v>=-1e-12)&&lhs.every((v,i)=>v<=EXB.b[i]+1e-9);return {feas,lhs,z:EXB.c.reduce((s,c,j)=>s+c*x[j],0)};}
 function initM4(){
-  const S={k:[0,0],bestD:null,bestDy:null,bestP:null,bestPx:null,revealed:false};
+  const S={k:[0,0],bestD:null,bestDy:null,bestP:null,bestPx:null,revealed:false};STATE.m4=S;
   const y1In=$('#m4-y1'),y2In=$('#m4-y2');
   const plot=new Plot($('#m4-svg'),{x0:0,x1:3,y0:0,y1:3,W:520,H:440,xstep:0.5,ystep:0.5,xlabel:'y₁',ylabel:'y₂'});
   const DC=[{a:[3,4],c:5,color:COL.c1,txt:'3y₁ + 4y₂ = 5  (from x₁)',lab:[1.72,0.08,'start']},
@@ -808,7 +906,7 @@ function initM4(){
 const EXC={c:[2400,3200],A:[[100,40],[200,400],[0,1]],b:[10000,60000,140]};
 function cloud(b2){const T=new Tableau(EXC.c,EXC.A,[EXC.b[0],b2,EXC.b[2]]);T.solve();return T;}
 function initM6(){
-  const S={b:60000,p:5};const bIn=$('#m6-b'),pIn=$('#m6-p');
+  const S={b:60000,p:5};STATE.m6=S;const bIn=$('#m6-b'),pIn=$('#m6-p');
   const plot=new Plot($('#m6-svg'),{x0:0,x1:130,y0:0,y1:240,xlabel:'x₁ (memory-intensive contracts)',ylabel:'x₂ (storage-intensive)'});
   plot.line([200,400],60000,{stroke:'#aab','stroke-width':1.5,'stroke-dasharray':'5 4'},'grid');
   /* value curve */
@@ -886,6 +984,105 @@ function initM6(){
     'Between 20,000 and 64,800 GB the revenue grows by $7 per GB: 520,000 + 7 × 4,800 = 553,600.');
 }
 
+/* ===================== QUIZZES ===================== */
+function initQuizzes(){
+  const x=n=>M(V('x'+n)),y=n=>M(V('y'+n));
+  Quiz($('#m1-quiz'),'Module 1 · Geometry',[
+    {type:'mc',short:'A revenue line that misses the region',
+     prompt:'You slide the revenue line to '+M('3<i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> = 3000')+' and it no longer touches the green region. What can you conclude?',
+     options:['The optimal revenue is less than 3000.','The optimal revenue is exactly 3000.','The linear program has no feasible solution.','A revenue of 3000 is reached at a corner outside the region.'],answer:0,
+     hint:'Every point on that line earns 3000. Is any of them feasible?',
+     explain:'No feasible plan earns 3000, and every larger K gives a parallel line even farther from the region, so '+M('<i>z</i>* &lt; 3000')+'. Indeed '+M('<i>z</i>* = '+fh(F(8000,3))+' ≈ 2667')+'.'},
+    {type:'mc',short:'Why the optimum sits on a corner',
+     prompt:'Which statement explains why an optimal solution can always be found at a corner of the feasible region?',
+     options:['As K grows, the revenue line moves parallel to itself, and its last contact with the region contains a corner.','All constraints are ≤ constraints.','The objective coefficients are positive.','The feasible region is a triangle.'],answer:0,
+     hint:'Recall what you saw in step 1 when you pushed the line as far as it goes.',
+     explain:'The last contact is either a single corner or a whole edge, and an edge ends in corners. Either way some corner is optimal.'},
+    {type:'num',short:'A tighter energy limit',
+     prompt:'Suppose the energy limit were '+M('<i>x</i><sub>1</sub> ≤ 200')+' instead of 400, with the original revenue '+M('3<i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub>')+'. What is the optimal revenue?',
+     answer:2600,hint:'The old optimum has '+M('<i>x</i><sub>1</sub> = '+fh(F(800,3))+' &gt; 200')+', so the energy limit now binds. Intersect '+M('<i>x</i><sub>1</sub> = 200')+' with the memory line.',
+     explain:'At '+M('<i>x</i><sub>1</sub> = 200')+' memory allows '+M('<i>x</i><sub>2</sub> ≤ 500')+' and CPUs allow '+M('<i>x</i><sub>2</sub> ≤ 600')+', so the best corner is (200, 500) with revenue 3·200 + 4·500 = 2600. The corner (0, 600) earns only 2400.'},
+    {type:'task',short:'Create multiple optimal solutions',
+     prompt:'Using the price sliders in step 3, choose prices <b>other than 2 and 4</b> for which the problem has <b>multiple optimal solutions</b>.',
+     check:()=>{const S=STATE.m1;if(!(S.c[0]||S.c[1]))return 'Both prices are 0.';if(S.c[0]===2&&S.c[1]===4)return 'That is the book’s example. Find another pair.';
+       const cs=S.useC3?EXA.cons:EXA.cons.slice(0,2);return bestCorners(vertices2D(cs),S.c).idx.length>1||'Right now a single corner wins.';},
+     hint:'Make the revenue line parallel to an edge of the region: the two prices must be proportional to the coefficients of one constraint.',
+     explain:'Any prices proportional to a constraint’s coefficients work: (4, 2) or (6, 3) for the CPU line, (1, 2) or (3, 6) for the memory line, and (k, 0) for the energy limit.',
+     solution:'Set the prices to 4 and 2. The revenue line becomes parallel to the CPU line '+M('2<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = 1000')+', and the whole edge from (400, 200) to ('+fh(F(800,3))+', '+fh(F(1400,3))+') is optimal with revenue 2000.'}],{taskFirst:true});
+
+  Quiz($('#m2-quiz'),'Module 2 · Simplex',[
+    {type:'mc',short:'Choosing the entering variable',
+     prompt:'In the first table the objective row is '+M('3<i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub>')+'. Why does the book’s rule choose '+x(2)+' to enter?',
+     options:['It has the largest positive coefficient, so z grows fastest per unit increase.','It guarantees the fewest pivots to the optimum.','It has the smallest ratio in the ratio test.','x₁ is already a basic variable.'],answer:0,
+     hint:'What does a coefficient in the objective row measure?',
+     explain:'The coefficient is the rate at which z changes per unit of the variable. The largest-coefficient rule is only a heuristic and does not guarantee the fewest pivots (§4.2).'},
+    {type:'mc',short:'A negative coefficient in the ratio test',
+     prompt:'During the ratio test the entering variable has a <b>negative</b> coefficient in some constraint row. What does that row tell you?',
+     options:['It imposes no limit: increasing the entering variable increases that row’s basic variable.','It gives the smallest ratio, so its basic variable leaves.','The linear program is infeasible.','The entering variable must be decreased instead.'],answer:0,
+     hint:'Write the row as basic variable = RHS − (coefficient) × (entering variable).',
+     explain:'With a negative coefficient '+M('<i>a</i>')+', the basic variable equals RHS + |a|·t, which only grows. Only rows with positive coefficients limit the step; if no row does, the LP is unbounded.'},
+    {type:'num',short:'Ratio test when x₁ enters',
+     prompt:'Go back to the very first table of the CPU/memory example. If '+x(1)+' enters instead of '+x(2)+', how far can '+x(1)+' increase?',
+     answer:400,hint:'Compute 1000/2, 1200/1 and 400/1 and take the smallest.',
+     explain:'The ratios are 1000/2 = 500, 1200/1 = 1200 and 400/1 = 400. The energy limit is hit first, so '+x(1)+' rises to 400, '+M(V('w3'))+' leaves, and z becomes 1200.'},
+    {type:'task',short:'Reach the optimum entering x₁ first',
+     prompt:'In the CPU/memory table above, press <b>Reset</b>, make '+x(1)+' the first entering variable, and keep pivoting until the table is optimal.',
+     check:()=>STATE.m2.runs.some(r=>r.order.indexOf('x₁')===0)||'No finished run that starts with x₁ yet.',
+     hint:'Click the coefficient 3 under '+x(1)+' in the objective row and press Pivot. After that you may use the book’s rule.',
+     explain:'The path is (0, 0) → (400, 0) → (400, 200) → ('+fh(F(800,3))+', '+fh(F(1400,3))+'): three pivots instead of two, ending at the same optimal corner with '+M('<i>z</i> = '+fh(F(8000,3)))+'.',
+     solution:'Enter '+x(1)+' (ratio 400, '+M(V('w3'))+' leaves), then '+x(2)+' (ratio 200, '+M(V('w1'))+' leaves), then '+M(V('w3'))+' (ratio '+fh(F(400,3))+', '+M(V('w2'))+' leaves). The path is (0, 0) → (400, 0) → (400, 200) → ('+fh(F(800,3))+', '+fh(F(1400,3))+').'}]);
+
+  Quiz($('#m4-quiz'),'Module 3 · Weak duality',[
+    {type:'mc',short:'Checking the multipliers (1, 1)',
+     prompt:'Take '+M('<i>y</i> = (1, 1)')+'. Is '+M('9<i>y</i><sub>1</sub> + 3<i>y</i><sub>2</sub> = 12')+' a valid upper bound on the optimal value?',
+     options:['Yes: the combined coefficients 7, 3 and 0 dominate 5, 3 and −1.','No: the combined coefficient of x₃ is 0, not −1.','No: 12 is larger than the optimal value 11.','Yes, but only if x₃ = 0.'],answer:0,
+     hint:'Compute '+M('3<i>y</i><sub>1</sub> + 4<i>y</i><sub>2</sub>')+', '+M('2<i>y</i><sub>1</sub> + <i>y</i><sub>2</sub>')+' and '+M('<i>y</i><sub>1</sub> − <i>y</i><sub>2</sub>')+', and compare each with 5, 3, −1. Domination only needs ≥.',
+     explain:'7 ≥ 5, 3 ≥ 3 and 0 ≥ −1, so every feasible plan earns at most 12. A valid bound does not have to be tight: 12 &gt; 11 is fine.'},
+    {type:'mc',short:'Why the multipliers must be non-negative',
+     prompt:'Why must the multipliers '+y(1)+' and '+y(2)+' be non-negative?',
+     options:['Multiplying a ≤ constraint by a negative number reverses the inequality, so the sum would no longer bound the objective.','Because the primal variables are non-negative.','Because the dual problem is a minimization.','Because the right-hand sides 9 and 3 are positive.'],answer:0,
+     hint:'What happens to '+M('3<i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> ≤ 9')+' if you multiply both sides by −1?',
+     explain:'Non-negative multipliers keep every inequality pointing the same way, so the combined inequality holds for every feasible plan. Non-negativity of '+M('<i>x</i>')+' is used in a different step: comparing combined coefficients with objective coefficients.'},
+    {type:'num',short:'Reading the optimality gap',unit:'%',answerText:'33.3%',
+     prompt:'You stop the simplex method early, holding a feasible plan worth '+M('<i>z</i><sub>1</sub> = 9')+' and a valid bound '+M('<i>z</i><sub>2</sub> = 12')+'. What is the guaranteed gap '+M('(<i>z</i><sub>2</sub> − <i>z</i><sub>1</sub>)/<i>z</i><sub>1</sub>')+' in percent?',
+     answer:100/3,tol:0.1,hint:'Compute (12 − 9)/9 and convert it to a percentage.',
+     explain:'(12 − 9)/9 ≈ 33.3%. Since '+M('<i>z</i><sub>1</sub> ≤ <i>z</i>* ≤ <i>z</i><sub>2</sub>')+', the true gap '+M('(<i>z</i>* − <i>z</i><sub>1</sub>)/<i>z</i>*')+' can only be smaller (§10.1).'},
+    {type:'task',short:'Find a bound of 12 or less',
+     prompt:'Use the sliders or drag the dot on the dual chart to find multipliers that give a <b>valid</b> bound of <b>12 or less</b>.',
+     check:()=>{const S=STATE.m4,r=dualCheck([F(S.k[0],6),F(S.k[1],6)]);if(!r.valid)return 'The current multipliers do not give a valid bound.';
+       return r.bound.cmp(12)<=0||'Valid, but the bound is '+ft(r.bound)+', above 12.';},
+     hint:'Stay inside the shaded region and move toward its lower-left corner, where '+M('9<i>y</i><sub>1</sub> + 3<i>y</i><sub>2</sub>')+' is smaller.',
+     explain:'For example (1, 1) gives 12, and ('+fh(F(2,3))+', '+fh(F(5,3))+') gives 11, the smallest possible bound. It equals the value of the plan (0, 4, 1), which proves both are optimal.',
+     solution:'Set '+M('<i>y</i><sub>1</sub> = 1, <i>y</i><sub>2</sub> = 1')+' (bound 12), or better '+M('<i>y</i><sub>1</sub> = '+fh(F(2,3))+', <i>y</i><sub>2</sub> = '+fh(F(5,3)))+' (bound 11).'}],{taskFirst:true});
+
+  Quiz($('#m6-quiz'),'Module 4 · Shadow prices',[
+    {type:'mc',short:'The price of the contract cap',
+     prompt:'At 60,000 GB of disk the contract cap '+M('<i>x</i><sub>2</sub> ≤ 140')+' has shadow price 0. Why?',
+     options:['The cap has slack: x₂ = 125 &lt; 140, so a slightly larger cap changes nothing.','Storage contracts are not profitable.','Shadow prices of upper bounds are always 0.','The solver could not compute it.'],answer:0,
+     hint:'Look at the slack column of the price table at 60,000 GB.',
+     explain:'This is complementary slackness at work: a constraint that is not tight has dual value 0. Raise disk above 64,800 GB and the cap becomes binding with a positive price.'},
+    {type:'num',short:'The value of extra RAM',unit:'dollars',
+     prompt:'With 60,000 GB of disk, by how much does the optimal revenue rise if RAM grows from 10,000 to 10,050 GB?',
+     answer:500,hint:'Multiply the RAM shadow price '+M('<i>y</i><sub>1</sub>*')+' by the change in RAM.',
+     explain:M('<i>y</i><sub>1</sub>* = 10')+' $/GB, so 50 more GB add 10 × 50 = $500. Re-solving the LP confirms it: the change is small enough that the optimal basis does not change.'},
+    {type:'mc',short:'The supplier asks $8 per GB',
+     prompt:'You have 60,000 GB of disk and the supplier raises the price to <b>$8 per GB</b>. What should you do?',
+     options:['Decline: an extra GB is worth only $7 of revenue.','Buy: any additional capacity increases revenue.','Buy exactly 4,800 GB.','Decline: disk is not a binding constraint.'],answer:0,
+     hint:'Compare the price with the shadow price '+M('<i>y</i><sub>2</sub>*')+'.',
+     explain:'An extra GB raises revenue by '+M('<i>y</i><sub>2</sub>* = $7')+', less than its $8 cost. Disk is binding (so D is false); it is just not worth $8.'},
+    {type:'mc',short:'The kink at 64,800 GB',
+     prompt:'At exactly 64,800 GB the solver may report '+M('<i>y</i><sub>2</sub>* = 7')+', yet one extra GB adds $0. What explains this?',
+     options:['The optimal solution is degenerate (a basic variable equals 0), so the revenue curve has a kink and the left and right prices differ.','The solver made a rounding error.','Disk becomes free at 64,800 GB.','The RAM price drops to 0.'],answer:0,
+     hint:'Look at the row of '+M(V('w3'))+' in the final table when '+M('<i>ε</i> = 4,800')+'.',
+     explain:'At '+M('<i>ε</i> = 4,800')+' the basic variable '+M('<i>w</i><sub>3</sub> = 15 − <i>ε</i>/320')+' equals 0. Removing a GB still costs $7, but adding one is worth $0. This is the exception of §12.3.'},
+    {type:'task',short:'Find where disk is worth $12',
+     prompt:'Move the disk slider to a capacity where <b>one extra GB is worth exactly $12</b>.',
+     check:()=>{const b=STATE.m6.b,v=cloud(b+1).alpha.sub(cloud(b).alpha);return v.eq(12)||'At '+fmtInt(b)+' GB an extra GB is worth $'+ft(v)+'.';},
+     hint:'Look at the slopes on the revenue curve. Which piece has slope 12?',
+     explain:'Below 20,000 GB disk is the scarcest resource and all of it goes to memory-intensive contracts, worth 2400/200 = $12 per GB.',
+     solution:'Any capacity below 20,000 GB works, for example 10,000 GB. There every GB of disk goes to memory-intensive contracts, worth 2400/200 = $12.'}],{taskFirst:true});
+}
+
 /* ===================== SELF-TEST (values from the book) ===================== */
 function selfTest(){
   const R=[];const t=(name,ok)=>R.push({name,ok:!!ok});
@@ -918,6 +1115,7 @@ function selfTest(){
 /* ===================== BOOT ===================== */
 function boot(){
   const inits=[['m1',initM1],['m2',initM2],['m4',initM4],['m6',initM6]];
+  inits.push(['quiz',initQuizzes]);
   inits.forEach(([id,fn])=>{try{fn();}catch(e){console.error('init '+id+' failed',e);const s=document.getElementById(id);if(s)s.insertAdjacentHTML('beforeend','<div class="lpd-banner no">This module failed to load: '+e.message+'</div>');}});
   /* nav highlighting + progress */
   const links=$$('.lpd-nav a[data-sec]'),secs=links.map(a=>document.getElementById(a.dataset.sec)),bar=$('#lpd-progress');
