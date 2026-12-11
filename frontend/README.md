@@ -1,0 +1,29 @@
+# LearnSpace
+
+LearnSpace is a desktop-first platform prototype built with React, TypeScript, Tailwind CSS, Vite, and Lucide.
+
+## Run locally
+
+```powershell
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Run `npm run build` to type-check and produce the static site in `dist`.
+
+## Demo flow
+
+1. In Community, search by textbook title, subject, or author. Try a subject filter and bookmark a textbook.
+2. In My Library, select Saved to see the bookmark. Remove it to see the empty state.
+3. In Created, publish Chance & Choice. It joins Published and appears in Community. Unpublish it to reverse the change.
+
+Likes, bookmarks, and publication changes are remembered in the browser through localStorage. The mock catalog is in `src/data.ts`.
+
+## Teammate routes
+
+Copy `.env.example` to `.env.local` and set the two URLs before starting or building:
+
+- `VITE_CREATE_TEXTBOOK_URL` is the generation page URL.
+- `VITE_TEXTBOOK_DETAIL_URL` is a detail URL template. The app replaces `:id` with the textbook ID.
+
+Both accept absolute URLs or same-origin paths. The default paths open lightweight handoff screens in the dev server. For a static deployment with these default paths, configure your host to serve `index.html` for unknown paths.
