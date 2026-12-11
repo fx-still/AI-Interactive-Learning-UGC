@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, BookOpen, Bookmark, ChevronDown, Compass, Globe2, Heart, Layers3, LibraryBig, Plus, Search, Sparkles, X } from 'lucide-react';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/space-grotesk';
-import { academicLevels, books, createUrl, detailUrl, subjects } from './data';
+import { academicLevels, books, createUrl, detailUrl, linearProgramDemoId, subjects } from './data';
 import type { AcademicLevel, Book, Subject } from './data';
 import { BookArt, HeroArt } from './Art';
 import './style.css';
@@ -21,17 +21,21 @@ const sortOptions = {
 } as const;
 type Sort = keyof typeof sortOptions;
 const tabs: Tab[] = ['Created', 'Saved', 'Published'];
-const storageKey = 'learnspace.collections.v1';
-const initial: Collections = { liked: [], saved: [], published: ['calculus-in-motion'], publishedAt: {} };
+const storageKey = 'learnspace.collections.v2';
+const previousStorageKey = 'learnspace.collections.v1';
+const initial: Collections = { liked: [], saved: [], published: ['calculus-in-motion', linearProgramDemoId], publishedAt: {} };
 function readCollections(): Collections {
   try {
-    const value = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+    const current = localStorage.getItem(storageKey);
+    const value = JSON.parse(current ?? localStorage.getItem(previousStorageKey) ?? 'null');
     if (!value) return initial;
     const validIds = (key: Collection) => Array.isArray(value[key]) ? value[key].filter((id: unknown) => typeof id === 'string') : initial[key];
     const publishedAt = Object.fromEntries(Object.entries(value.publishedAt ?? {}).filter(
       (entry): entry is [string, number] => typeof entry[1] === 'number' && Number.isFinite(entry[1]),
     ));
-    return { liked: validIds('liked'), saved: validIds('saved'), published: validIds('published'), publishedAt };
+    const published = validIds('published');
+    if (current === null && !published.includes(linearProgramDemoId)) published.push(linearProgramDemoId);
+    return { liked: validIds('liked'), saved: validIds('saved'), published, publishedAt };
   } catch {
     return initial;
   }

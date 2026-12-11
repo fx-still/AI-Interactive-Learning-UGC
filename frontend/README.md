@@ -13,7 +13,7 @@ Open the local URL printed by Vite. Run `npm run build` to type-check and produc
 
 ## Demo flow
 
-Search for **The Life of a Linear Program** in Community and open its card to launch the interactive reader. The reader includes four modules and a **Community** link to return to the catalog. Its original standalone implementation is served from `public/textbook-demo/index.html` and included in the production build.
+Open **The Life of a Linear Program** from My Library → Created or Published, or search for it in Community. Its card launches the interactive reader. The reader includes four modules and a **Community** link to return to the catalog. Its original standalone implementation is served from `public/textbook-demo/index.html` and included in the production build.
 
 1. In Community, search by textbook title, subject, or author. Try a subject filter and bookmark a textbook.
 2. In My Library, select Saved to see the bookmark. Remove it to see the empty state.

@@ -15,10 +15,10 @@ export interface Book {
   owned?: boolean;
   publishedAt?: string;
 }
-const linearProgramDemoId = 'life-of-a-linear-program';
+export const linearProgramDemoId = 'life-of-a-linear-program';
 
 export const books: Book[] = [
-  { id: linearProgramDemoId, academicLevel: 'Undergraduate', title: 'The Life of a Linear Program', subject: 'Mathematics', author: 'LearnSpace Team', modules: 4, likes: 0, publishedAt: '2026-12-11', art: 'chart' },
+  { id: linearProgramDemoId, academicLevel: 'Undergraduate', title: 'The Life of a Linear Program', subject: 'Mathematics', author: 'LearnSpace Team', modules: 4, likes: 0, publishedAt: '2026-12-11', art: 'chart', owned: true },
   { id: 'probability-in-play', academicLevel: 'Elementary School', title: 'Probability in Play', subject: 'Mathematics', author: 'Maya Chen', modules: 8, likes: 124, publishedAt: '2026-11-18', art: 'dice' },
   { id: 'physics-of-motion', academicLevel: 'High School', title: 'The Physics of Motion', subject: 'Physics', author: 'Jordan Lee', modules: 12, likes: 98, publishedAt: '2026-12-01', art: 'orbit' },
   { id: 'algorithms-unpacked', academicLevel: 'Master’s', title: 'Algorithms Unpacked', subject: 'Computer Science', author: 'Sam Rivera', modules: 10, likes: 156, publishedAt: '2026-11-24', art: 'tree' },
