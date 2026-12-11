@@ -1,6 +1,6 @@
-# LearnSpace
+# CoLearn
 
-LearnSpace is an interactive textbook community prototype. Browse and save textbooks, manage your own collection, and work through a live linear programming example.
+CoLearn is an interactive textbook community prototype. Browse and save textbooks, manage your own collection, and work through a live linear programming example.
 
 ## Features
 
