@@ -13,6 +13,8 @@ Open the local URL printed by Vite. Run `npm run build` to type-check and produc
 
 ## Demo flow
 
+Search for **The Life of a Linear Program** in Community and open its card to launch the interactive reader. The reader includes four modules and a **Community** link to return to the catalog. Its original standalone implementation is served from `public/textbook-demo/index.html` and included in the production build.
+
 1. In Community, search by textbook title, subject, or author. Try a subject filter and bookmark a textbook.
 2. In My Library, select Saved to see the bookmark. Remove it to see the empty state.
 3. In Created, publish Chance & Choice. It joins Published and appears in Community. Unpublish it to reverse the change.
@@ -26,4 +28,4 @@ Copy `.env.example` to `.env.local` and set the two URLs before starting or buil
 - `VITE_CREATE_TEXTBOOK_URL` is the generation page URL.
 - `VITE_TEXTBOOK_DETAIL_URL` is a detail URL template. The app replaces `:id` with the textbook ID.
 
-Both accept absolute URLs or same-origin paths. The default paths open lightweight handoff screens in the dev server. For a static deployment with these default paths, configure your host to serve `index.html` for unknown paths.
+Both accept absolute URLs or same-origin paths. By default, the linear programming demo opens the bundled interactive reader. The other textbooks and Create Textbook open lightweight handoff screens. Setting a custom detail URL overrides the bundled reader link as well. For a static deployment with these default paths, configure your host to serve `index.html` for unknown paths.

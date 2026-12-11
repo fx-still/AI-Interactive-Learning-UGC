@@ -15,7 +15,10 @@ export interface Book {
   owned?: boolean;
   publishedAt?: string;
 }
+const linearProgramDemoId = 'life-of-a-linear-program';
+
 export const books: Book[] = [
+  { id: linearProgramDemoId, academicLevel: 'Undergraduate', title: 'The Life of a Linear Program', subject: 'Mathematics', author: 'LearnSpace Team', modules: 4, likes: 0, publishedAt: '2026-12-11', art: 'chart' },
   { id: 'probability-in-play', academicLevel: 'Elementary School', title: 'Probability in Play', subject: 'Mathematics', author: 'Maya Chen', modules: 8, likes: 124, publishedAt: '2026-11-18', art: 'dice' },
   { id: 'physics-of-motion', academicLevel: 'High School', title: 'The Physics of Motion', subject: 'Physics', author: 'Jordan Lee', modules: 12, likes: 98, publishedAt: '2026-12-01', art: 'orbit' },
   { id: 'algorithms-unpacked', academicLevel: 'Master’s', title: 'Algorithms Unpacked', subject: 'Computer Science', author: 'Sam Rivera', modules: 10, likes: 156, publishedAt: '2026-11-24', art: 'tree' },
@@ -24,7 +27,10 @@ export const books: Book[] = [
   { id: 'calculus-in-motion', academicLevel: 'Undergraduate', title: 'Calculus in Motion', subject: 'Mathematics', author: 'Alex Morgan', modules: 11, likes: 112, publishedAt: '2026-11-28', art: 'wave', owned: true },
   { id: 'chance-and-choice', academicLevel: 'High School', title: 'Chance & Choice', subject: 'Mathematics', author: 'Alex Morgan', modules: 4, likes: 0, art: 'dice', owned: true },
 ];
-const detailTemplate = import.meta.env.VITE_TEXTBOOK_DETAIL_URL || '/textbooks/:id';
+const detailTemplate = import.meta.env.VITE_TEXTBOOK_DETAIL_URL;
 export const createUrl = import.meta.env.VITE_CREATE_TEXTBOOK_URL || '/create';
-export const detailUrl = (id: string) => detailTemplate.replaceAll(':id', encodeURIComponent(id));
+export function detailUrl(id: string) {
+  if (detailTemplate) return detailTemplate.replaceAll(':id', encodeURIComponent(id));
+  return id === linearProgramDemoId ? '/textbook-demo/index.html' : `/textbooks/${encodeURIComponent(id)}`;
+}
 
